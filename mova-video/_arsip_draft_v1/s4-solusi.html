@@ -1,0 +1,218 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--ground);
+      overflow: hidden;
+    }
+    #s4-stage {
+      position: absolute;
+      inset: 0;
+    }
+    #s4-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .s4-node {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 170px;
+      height: 170px;
+      margin: -85px 0 0 -85px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 4px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .s4-node svg {
+      width: 96px;
+      height: 96px;
+    }
+    #s4-nai {
+      border-color: var(--teal);
+    }
+    .s4-lab {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 460px;
+    }
+    .s4-lab b {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 44px;
+      line-height: 1.1;
+    }
+    .s4-lab span {
+      display: block;
+      margin-top: 6px;
+      font-size: 32px;
+      color: var(--ink-2);
+      line-height: 1.25;
+    }
+    .s4-c {
+      margin-left: -230px;
+      text-align: center;
+    }
+    #s4-old {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 480px;
+      margin-left: -240px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 44px;
+    }
+    #s4-mova {
+      position: absolute;
+      left: 0;
+      top: 400px;
+      width: 1920px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 140px;
+      letter-spacing: -0.03em;
+      color: var(--teal);
+    }
+    #s4-badge {
+      position: absolute;
+      left: 560px;
+      top: 590px;
+      width: 800px;
+      text-align: center;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    #s4-badge i {
+      font-style: normal;
+      color: var(--teal);
+    }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1920" data-height="1080">
+    <div id="s4-stage" class="clip" data-start="0" data-duration="20" data-track-index="1">
+      <svg id="s4-svg" viewBox="0 0 1920 1080" fill="none">
+        <defs>
+          <marker id="s4-arrow" viewBox="0 0 12 12" refX="7" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M1 1l10 5-10 5z" fill="#1F7A6D" />
+          </marker>
+        </defs>
+        <g id="s4-old-lines" stroke="#14302A" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 18">
+          <path d="M430 420 L880 420" /><path d="M1040 420 L1490 420" /><path d="M410 480 L620 600" />
+          <path d="M700 645 L870 700" /><path d="M1050 700 L1220 645" /><path d="M1300 600 L1510 480" />
+        </g>
+        <g id="s4-old-x" stroke="#F2643F" stroke-width="6" stroke-linecap="round">
+          <path d="M945 400 l30 40 M975 400 l-30 40" /><path d="M645 600 l30 40 M675 600 l-30 40" /><path d="M1245 600 l30 40 M1275 600 l-30 40" />
+        </g>
+        <g stroke="#1F7A6D" stroke-width="7" stroke-linecap="round" marker-end="url(#s4-arrow)">
+          <path id="s4-a1" /><path id="s4-a2" /><path id="s4-a3" /><path id="s4-a4" />
+        </g>
+      </svg>
+
+      <div id="s4-np" class="s4-node">
+        <svg viewBox="0 0 96 96" fill="none" stroke="#14302A" stroke-width="5" stroke-linecap="round"><circle cx="34" cy="28" r="10"/><circle cx="64" cy="32" r="9"/><path d="M18 84V60c0-9 7-15 16-15s16 6 16 15v24M50 84V62c0-8 6-13 14-13s14 5 14 13v22"/></svg>
+      </div>
+      <div id="s4-nk" class="s4-node">
+        <svg viewBox="0 0 96 96" fill="none" stroke="#14302A" stroke-width="5" stroke-linecap="round"><circle cx="34" cy="28" r="10"/><circle cx="64" cy="32" r="9"/><path d="M18 84V60c0-9 7-15 16-15s16 6 16 15v24M50 84V62c0-8 6-13 14-13s14 5 14 13v22"/></svg>
+      </div>
+      <div id="s4-nf" class="s4-node">
+        <svg viewBox="0 0 96 96" fill="none" stroke="#14302A" stroke-width="5" stroke-linecap="round"><circle cx="48" cy="24" r="11"/><path d="M28 84V58c0-10 9-16 20-16s20 6 20 16v26"/><path d="M48 54v18M39 63h18" stroke="#1F7A6D"/></svg>
+      </div>
+      <div id="s4-nai" class="s4-node">
+        <svg viewBox="0 0 96 96" fill="none" stroke="#1F7A6D" stroke-width="5" stroke-linecap="round"><path d="M14 30V18h12M70 18h12v12M82 66v12H70M26 78H14V66"/><circle cx="48" cy="34" r="7"/><path d="M48 41v18M36 50l12-5 12 5M48 59l-8 12M48 59l8 12"/></svg>
+      </div>
+      <div id="s4-nh" class="s4-node">
+        <svg viewBox="0 0 96 96" fill="none" stroke="#14302A" stroke-width="5" stroke-linecap="round"><rect x="22" y="14" width="52" height="68" rx="6"/><path d="M32 66V54M44 66V44M56 66V50M66 66V36"/></svg>
+      </div>
+
+
+      <div id="s4-lf" class="s4-lab"><b>Fisioterapis</b><span>menetapkan program latihan</span></div>
+      <div id="s4-lp" class="s4-lab s4-c"><b>Pasien + pendamping</b><span>berlatih di rumah dengan smartphone</span></div>
+      <div id="s4-lai" class="s4-lab"><b>AI memantau</b><span>gerakan dan umpan balik suara</span></div>
+      <div id="s4-lh" class="s4-lab s4-c"><b>Hasil latihan</b><span>kembali ke fisioterapis untuk ditinjau</span></div>
+
+      <div id="s4-mova">MOVA</div>
+      <div id="s4-badge">AI membantu, <i>fisioterapis memutuskan</i></div>
+    </div>
+    <div id="s4-names" class="clip" data-start="0" data-duration="1.6" data-track-index="2">
+      <div id="s4-o1" style="position:absolute;left:0;top:0;width:480px;margin-left:-240px;text-align:center;font-family:var(--font-display);font-weight:700;font-size:44px">Pasien</div>
+      <div id="s4-o2" style="position:absolute;left:0;top:0;width:480px;margin-left:-240px;text-align:center;font-family:var(--font-display);font-weight:700;font-size:44px">Keluarga</div>
+      <div id="s4-o3" style="position:absolute;left:0;top:0;width:480px;margin-left:-240px;text-align:center;font-family:var(--font-display);font-weight:700;font-size:44px">Fisioterapis</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // ring geometry
+      const C = [960, 520], RX = 560, RY = 320;
+      const at = (deg) => [C[0] + RX * Math.cos((deg * Math.PI) / 180), C[1] + RY * Math.sin((deg * Math.PI) / 180)];
+      const arc = (a, b) => {
+        const pts = [];
+        for (let i = 0; i <= 40; i++) pts.push(at(a + ((b - a) * i) / 40));
+        return "M" + pts.map((p) => p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" L");
+      };
+      const pos = { f: at(-90), p: at(0), ai: at(90), h: at(180) };
+      [["#s4-a1", -90 + 17, 0 - 15], ["#s4-a2", 0 + 15, 90 - 17], ["#s4-a3", 90 + 17, 180 - 15], ["#s4-a4", 180 + 15, 270 - 17]].forEach(([id, a, b]) => {
+        const el = document.querySelector(id);
+        el.setAttribute("d", arc(a, b));
+        const L = el.getTotalLength();
+        el.style.strokeDasharray = L + " " + L;
+        el.dataset.len = L;
+      });
+
+      // start = end of s3
+      const S3 = { p: [330, 420], k: [960, 700], f: [1590, 420] };
+      tl.set("#s4-np", { x: S3.p[0], y: S3.p[1] }, 0);
+      tl.set("#s4-nk", { x: S3.k[0], y: S3.k[1] }, 0);
+      tl.set("#s4-nf", { x: S3.f[0], y: S3.f[1] }, 0);
+      tl.set("#s4-o1", { x: S3.p[0], y: S3.p[1] + 100 }, 0);
+      tl.set("#s4-o2", { x: S3.k[0], y: S3.k[1] + 100 }, 0);
+      tl.set("#s4-o3", { x: S3.f[0], y: S3.f[1] + 100 }, 0);
+      tl.set("#s4-nai", { x: pos.ai[0], y: pos.ai[1] }, 0);
+      tl.set("#s4-nh", { x: pos.h[0], y: pos.h[1] }, 0);
+      tl.set("#s4-lf", { x: pos.f[0] + 120, y: pos.f[1] - 50 }, 0);
+      tl.set("#s4-lp", { x: pos.p[0], y: pos.p[1] + 100 }, 0);
+      tl.set("#s4-lai", { x: pos.ai[0] + 120, y: pos.ai[1] - 50 }, 0);
+      tl.set("#s4-lh", { x: pos.h[0], y: pos.h[1] + 100 }, 0);
+      document.querySelectorAll("#s4-svg g path[id^=s4-a]").forEach((el) => {
+        tl.set(el, { strokeDashoffset: +el.dataset.len }, 0);
+      });
+
+      // the broken links heal: lines and crosses leave, old names leave
+      tl.to("#s4-old-x path", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%", duration: 0.3, ease: "power3.in", stagger: 0.06 }, 0.3);
+      tl.to("#s4-old-lines path", { opacity: 0, duration: 0.4 }, 0.6);
+      tl.to("#s4-o1, #s4-o2, #s4-o3", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 0.8);
+      // nodes travel to the ring; family merges into patient
+      tl.to("#s4-nf", { x: pos.f[0], y: pos.f[1], duration: 1.0, ease: "power2.inOut" }, 0.9);
+      tl.to("#s4-np", { x: pos.p[0], y: pos.p[1], duration: 1.0, ease: "power2.inOut" }, 0.95);
+      tl.to("#s4-nk", { x: pos.p[0], y: pos.p[1], duration: 1.0, ease: "power2.inOut" }, 1.0);
+      tl.to("#s4-nk", { opacity: 0, duration: 0.2 }, 1.85);
+      tl.fromTo("#s4-mova", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" }, 1.9);
+
+      // the cycle is drawn as the voice names each step
+      const step = (node, lab, arrow, t) => {
+        if (node) tl.fromTo(node, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "expo.out" }, t);
+        tl.fromTo(`${lab} b`, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, t + 0.1);
+        tl.fromTo(`${lab} span`, { opacity: 0 }, { opacity: 1, duration: 0.3 }, t + 0.3);
+        if (arrow) tl.to(arrow, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, t + 0.6);
+      };
+      step(null, "#s4-lf", "#s4-a1", 2.4);
+      step(null, "#s4-lp", "#s4-a2", 4.6);
+      step("#s4-nai", "#s4-lai", "#s4-a3", 7.6);
+      step("#s4-nh", "#s4-lh", "#s4-a4", 9.6);
+      tl.fromTo("#s4-mova", { y: 0 }, { y: -40, duration: 0.6, ease: "power2.inOut" }, 13.2);
+      tl.fromTo("#s4-badge", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, 13.5);
+      window.__timelines["s4"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,91 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground); overflow: hidden; }
+    #s1-gl, #s1-ov { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #s1-time { position: absolute; left: 110px; bottom: 60px; font: 700 34px var(--font-display); color: var(--ink); background: rgba(255,255,255,.85); border-radius: 14px; padding: 8px 18px; }
+    .s1-line { position: absolute; left: 110px; width: 1100px; font-size: 92px; white-space: nowrap; text-shadow: 0 0 18px rgba(248,244,234,.95), 0 0 42px rgba(248,244,234,.75); } /* halo: legible over the furnished room */
+    #s1-who { position: absolute; right: 70px; bottom: 80px; display: flex; align-items: center; gap: 28px; background: #fff; border: 3px solid #cdd9d3; border-radius: 22px; padding: 28px 40px 28px 30px; box-shadow: 0 12px 28px rgba(20,48,42,.12); }
+    #s1-who svg { width: 84px; height: 84px; flex: none; }
+    #s1-who b { display: block; font: 600 60px var(--font-display); color: var(--ink); line-height: 1.1; }
+    #s1-who span { display: block; margin-top: 8px; font: 600 30px var(--font-body); color: var(--ink-2); line-height: 1.3; }
+    #s1-who b .w { display: inline; margin: 0; font: inherit; color: inherit; }
+    #s1-a { top: 250px; }
+    #s1-b { top: 250px; }
+    #s1-c { top: 360px; font-size: 100px; }
+    /* "14°" in the headline: ink on an amber marker that sweeps in, the same amber as the on-body gauge */
+    #s1-b .hl { display: inline-block; line-height: 1; padding: 6px 14px 10px; border-radius: 16px; color: var(--ink); text-shadow: none; background: linear-gradient(#FFBA38, #FFBA38) no-repeat 0 0 / 0% 100%; }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1920" data-height="1080">
+    <canvas id="s1-gl" width="1920" height="1080"></canvas>
+    <canvas id="s1-ov" width="1920" height="1080"></canvas>
+    <div id="s1-time" class="clip" data-start="0" data-duration="19.3" data-track-index="1">Kamis, 08.12</div>
+    <div id="s1-who" class="clip" data-start="0" data-duration="5.4" data-track-index="4">
+      <svg viewBox="0 0 44 44" fill="none" stroke="#0B7C77" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="12" r="7"/><path d="M8 40c1-9 7-15 14-15s13 6 14 15"/><path d="M30 6l2 4 4 .6-3 3 .7 4-3.7-2-3.7 2 .7-4-3-3 4-.6z" stroke="#F2A20F" stroke-width="2.5"/></svg>
+      <div><b><span class="w">Pak</span> <span class="w">Budi,</span> <span class="w">58</span> <span class="w">tahun</span></b><span>Rehabilitasi di rumah setelah stroke<br />Sisi kanan tubuh lemah</span></div>
+    </div>
+    <h1 id="s1-a" class="s1-line t-display clip" data-start="5.3" data-duration="8.6" data-track-index="2">
+      <span class="w">Repetisi</span> <span class="w">ke-7</span>
+    </h1>
+    <h1 id="s1-b" class="s1-line t-display clip" data-start="13.9" data-duration="5.4" data-track-index="2">
+      <span class="w">Badan</span> <span class="w">condong</span> <span class="w"><span class="hl">14°</span>.</span>
+    </h1>
+    <h1 id="s1-c" class="s1-line t-display clip" data-start="15.7" data-duration="3.6" data-track-index="3">
+      <span class="w">Siapa</span> <span class="w">yang</span> <span class="w">tahu?</span>
+    </h1>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      MOVA.three(tl, "s1", 19.3);
+      // who he is: a stroke survivor doing his rehab at home (the first 5.3 s, before the Thursday scene)
+      tl.fromTo("#s1-who", { opacity: 0, scale: 0.86, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(1.7)" }, 0.35);
+      MOVA.words(tl, "#s1-who b", 0.6, 0.08);
+      tl.fromTo("#s1-who span", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.4);
+      MOVA.bob(tl, "#s1-who", 1.0, 4.9, { amp: 5, rot: 0.5, period: 1.6 });
+      MOVA.bob(tl, "#s1-who svg", 1.0, 4.9, { amp: 3, rot: 6, period: 1.1 });
+      tl.to("#s1-who", { opacity: 0, filter: "blur(8px)", y: -10, duration: 0.3, ease: "power3.in" }, 5.0);
+      MOVA.blurIn(tl, "#s1-time", 5.6); // the Thursday scene begins
+      MOVA.words(tl, "#s1-a", 9.5, 0.1);
+      MOVA.wordsOut(tl, "#s1-a", 13.6);
+      MOVA.words(tl, "#s1-b", 14.0, 0.12);
+      tl.to("#s1-b .hl", { backgroundSize: "100% 100%", duration: 0.6, ease: "power3.out" }, 14.9); // lands as the gauge card pops
+      MOVA.words(tl, "#s1-c", 15.8, 0.12);
+      
+      // the frozen rep: the camera keeps pushing in while the question lands
+      tl.fromTo("#s1-gl, #s1-ov", { scale: 1, transformOrigin: "58% 52%" }, { scale: 1.08, duration: 3.5, ease: "sine.inOut" }, 15.8);
+      MOVA.breathe(tl, "#s1-b .hl", 15.6, 19.3, { amt: 0.06, period: 0.9 });
+      window.__timelines["s1"] = tl;
+    })();
+  </script>
+  <script type="module">
+    import { mountScene, smooth, CAMS } from "./assets/mova3d.js";
+    // during the freeze on rep 7 the camera keeps drifting in, so the held moment still breathes
+    const PUSH = { pos: CAMS.hero2.pos.clone().lerp(CAMS.hero2.look, 0.1), look: CAMS.hero2.look.clone(), fov: 29 };
+    // reps of 3 s; rep 7 (index 6) peaks at t = 7.5 s after a slow approach, then freezes
+    const OFF = 5.3; // the intro card (who he is) plays first; the Thursday scene starts here
+    const phase = (t) => {
+      const base = 6.5 - 2.5; // rep 5 starts at t = 0 so rep 7 peaks at 7.5 s
+      if (t < 6) return base + t / 3;
+      if (t < 7.6) return base + 2 + 0.5 * smooth((t - 6) / 1.6);
+      return base + 2.5;
+    };
+    mountScene("s1", document.getElementById("s1-gl"), document.getElementById("s1-ov"), {}, (tt) => {
+      const t = tt - OFF; // scene time of the original 14 s cut (negative during the intro)
+      const ph = phase(t);
+      const repIdx = Math.floor(ph);
+      return {
+        ex: "forward",
+        ph,
+        lean: repIdx === 6 ? 14 : 4,
+        ...(t < 7.6
+          ? { cam: "hero", cam2: "hero2", camMix: smooth(Math.max(0, tt) / (7.6 + OFF)) }
+          : { cam: "hero2", cam2: PUSH, camMix: 1 - Math.pow(1 - Math.min(1, (t - 7.6) / 5.4), 2) }),
+        time: Math.min(tt, 7.6 + OFF), // idle motion stops with the freeze
+        companion: true,
+        angle: t < 8 ? 0 : Math.min(1, (t - 8) / 1.8),
+        angleLabel: "14°",
+        angleScale: 1.5,
+      };
+    });
+  </script>
+</template>

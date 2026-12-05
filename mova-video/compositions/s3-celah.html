@@ -1,0 +1,126 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground); overflow: hidden; }
+    #s3-stage { position: absolute; inset: 0; }
+    #s3-num { position: absolute; left: 0; top: 230px; width: 1920px; text-align: center; transform-origin: 50% 40%; }
+    #s3-num b { display: inline-block; font: 600 300px var(--font-display); letter-spacing: -0.02em; line-height: 1; color: var(--ink); padding: 10px 50px 34px; border-radius: 40px; background: linear-gradient(#FFBA38, #FFBA38) no-repeat 0 0 / 0% 100%; }
+    .s3-hl { display: inline-block; line-height: 1; padding: 2px 10px 6px; border-radius: 12px; background: linear-gradient(#FFBA38, #FFBA38) no-repeat 0 0 / 0% 100%; }
+    #s3-num span { display: block; margin-top: 22px; font: 600 46px var(--font-body); }
+    #s3-bar { position: absolute; left: 1010px; top: 300px; width: 780px; }
+    #s3-grid { display: grid; grid-template-columns: repeat(11, 56px); gap: 12px; }
+    #s3-grid i { width: 56px; height: 34px; border-radius: 8px; background: #cdd8d1; display: block; }
+    #s3-bar p { margin-top: 34px; font: 700 40px var(--font-display); line-height: 1.2; }
+    #s3-bar small { display: block; margin-top: 12px; font: 600 30px var(--font-body); color: var(--ink-2); }
+    #s3-cal { position: absolute; left: 130px; top: 290px; display: flex; gap: 20px; }
+    .s3-day { width: 220px; height: 330px; border-radius: 22px; background: #fff; border: 3px solid #cdd9d3; box-shadow: 0 12px 28px rgba(20,48,42,.08); position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 22px; }
+    .s3-day h4 { font: 700 34px var(--font-display); color: var(--ink-2); }
+    .s3-day .q { position: absolute; top: 120px; font: 600 120px var(--font-display); color: #c3cdc7; line-height: 1; }
+    .s3-day .st { position: absolute; top: 118px; left: -3px; width: 220px; text-align: center; font: 700 30px var(--font-display); line-height: 1.15; opacity: 0; }
+    #s3-d0 { background: var(--teal-d); border-color: var(--teal-d); }
+    #s3-d0 h4 { color: #fff; }
+    #s3-d0 .st { color: #fff; opacity: 1; }
+    #s3-note { position: absolute; left: 130px; top: 700px; width: 1660px; height: 200px; }
+    .s3-n { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 26px; background: #fff; border: 3px solid #cdd9d3; border-radius: 22px; padding: 26px 40px 26px 30px; box-shadow: 0 12px 28px rgba(20,48,42,.08); }
+    .s3-n svg { width: 72px; height: 72px; flex: none; }
+    .s3-n p { font: 600 46px var(--font-display); line-height: 1.15; }
+    .s3-n p small { display: block; font: 400 30px var(--font-body); color: var(--ink-2); margin-top: 6px; }
+    /* hidden at frame 0 */ #s3-bar, #s3-cal, #s3-note > * { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+    <div id="s3-stage" class="clip" data-hold data-start="0" data-duration="31.4" data-track-index="0">
+      <div id="s3-num">
+        <b>8,3</b>
+        <span>per 1.000 penduduk usia ≥15 tahun mengalami stroke</span>
+      </div>
+      <div id="s3-bar">
+        <div id="s3-grid"></div>
+        <p><span class="s3-hl">73 dari 110 pasien:</span> skor Barthel naik setelah fisioterapi<small>rehabilitasi terbukti membantu</small></p>
+      </div>
+      <div id="s3-cal">
+        <div class="s3-day" id="s3-d0"><h4>Sen</h4><div class="st">Sesi di<br />klinik</div></div>
+        <div class="s3-day" id="s3-d1"><h4>Sel</h4><div class="q">?</div><div class="st">5 dari 10<br />repetisi</div></div>
+        <div class="s3-day" id="s3-d2"><h4>Rab</h4><div class="q">?</div><div class="st" style="color:var(--ink-2)">tidak<br />latihan</div></div>
+        <div class="s3-day" id="s3-d3"><h4>Kam</h4><div class="q">?</div>
+          <div class="st"><svg width="120" height="110" viewBox="0 0 120 110"><path d="M40 100 L40 22 L61 26 Z" fill="#FFBA38" opacity=".35"/><path d="M40 100 V20" stroke="#14302A" stroke-width="4" stroke-dasharray="7 7"/><path d="M40 100 L62 22" stroke="#F2A20F" stroke-width="8" stroke-linecap="round"/><circle cx="40" cy="100" r="6" fill="#14302A"/></svg><br /><span class="s3-hl" style="background-size:100% 100%">14°</span></div></div>
+        <div class="s3-day" id="s3-d4"><h4>Jum</h4><div class="q">?</div>
+          <div class="st" style="font-size:28px"><svg width="110" height="74" viewBox="0 0 110 74"><rect x="4" y="4" width="102" height="62" rx="12" fill="#DDE3DE"/><path d="M45 20l26 15-26 15z" fill="#8C968F"/></svg><br />video<br />belum ditonton</div></div>
+        <div class="s3-day" id="s3-d5"><h4>Sab</h4><div class="q">?</div></div>
+        <div class="s3-day" id="s3-d6"><h4>Min</h4><div class="q">?</div></div>
+      </div>
+      <div id="s3-note">
+        <div class="s3-n" id="s3-n0"><svg viewBox="0 0 84 84" fill="none" stroke="#0B7C77" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="18" width="60" height="54" rx="9"/><path d="M12 34h60M28 10v14M56 10v14"/></svg><p>Satu sesi di klinik, lalu berhari-hari latihan di rumah</p></div>
+        <div class="s3-n" id="s3-n1">
+          <svg viewBox="0 0 84 84" fill="none" stroke="#0B7C77" stroke-width="5" stroke-linecap="round"><circle cx="42" cy="22" r="11"/><path d="M24 76V54c0-10 8-16 18-16s18 6 18 16v22"/></svg>
+          <p>Pasien kadang melewatkan jadwal atau mengurangi repetisi</p></div>
+        <div class="s3-n" id="s3-n2">
+          <svg viewBox="0 0 84 84" fill="none" stroke="#0B7C77" stroke-width="5" stroke-linecap="round"><circle cx="30" cy="24" r="10"/><circle cx="58" cy="28" r="9"/><path d="M14 76V54c0-9 7-15 16-15s16 6 16 15v22M46 76V56c0-8 6-13 14-13s14 5 14 13v20"/></svg>
+          <p>Keluarga belum tentu paham cara mengoreksi gerakan</p></div>
+        <div class="s3-n" id="s3-n3">
+          <svg viewBox="0 0 84 84" fill="none" stroke="#0B7C77" stroke-width="5" stroke-linecap="round"><circle cx="42" cy="20" r="10"/><path d="M22 76V52c0-10 9-15 20-15s20 5 20 15v24"/><path d="M42 48v16M34 56h16" stroke="#0AAFA0"/></svg>
+          <p>Video kiriman diperiksa manual, tanpa umpan balik saat berlatih</p></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const grid = document.getElementById("s3-grid");
+      for (let i = 0; i < 110; i++) { const el = document.createElement("i"); el.id = "s3-g" + i; grid.appendChild(el); }
+      const tl = gsap.timeline({ paused: true });
+      // 1. prevalence
+      tl.set("#s3-bar, #s3-cal, #s3-note > *", { opacity: 0 }, 0);
+      tl.fromTo("#s3-num b", { opacity: 0, filter: "blur(14px)", scale: 1.06 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.35, ease: "power4.out" }, 0.3);
+      tl.to("#s3-num b", { backgroundSize: "100% 100%", duration: 0.5, ease: "power3.out" }, 0.9);
+      MOVA.blurIn(tl, "#s3-num span", 1.2);
+      // 2. number moves aside, Barthel bar fills
+      tl.to("#s3-num", { x: -500, y: 20, scale: 0.62, duration: 0.9, ease: "power2.inOut" }, 6.8);
+      tl.to("#s3-num span", { opacity: 0, duration: 0.3 }, 6.8);
+      tl.fromTo("#s3-bar", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, 7.3);
+      tl.to(Array.from({ length: 73 }, (_, i) => "#s3-g" + i), { backgroundColor: "#0AAFA0", duration: 0.12, stagger: 0.022 }, 7.8);
+      tl.to("#s3-bar .s3-hl", { backgroundSize: "100% 100%", duration: 0.5, ease: "power3.out" }, 9.5);
+      // 3. calendar
+      tl.to("#s3-num, #s3-bar", { opacity: 0, filter: "blur(10px)", duration: 0.25, ease: "power3.in" }, 12.4);
+      tl.fromTo("#s3-cal", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 12.8);
+      tl.fromTo(".s3-day", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out", stagger: 0.06 }, 12.8);
+      MOVA.blurIn(tl, "#s3-n0", 13.6, 0.25);
+      // patient: a short day and a skipped day
+      MOVA.blurOut(tl, "#s3-n0", 17.6);
+      tl.to("#s3-d1 .q, #s3-d2 .q", { opacity: 0, duration: 0.2 }, 17.8);
+      tl.to("#s3-d1 .st, #s3-d2 .st", { opacity: 1, duration: 0.3 }, 18.0);
+      tl.to("#s3-d2", { backgroundColor: "rgba(255,255,255,0.35)", boxShadow: "0 0 0 0 rgba(0,0,0,0)", duration: 0.4 }, 18.0);
+      MOVA.blurIn(tl, "#s3-n1", 18.0, 0.25);
+      // family: Thursday 08.12, the 14° lean nobody corrected
+      MOVA.blurOut(tl, "#s3-n1", 21.6);
+      tl.to("#s3-d3 .q", { opacity: 0, duration: 0.2 }, 21.8);
+      tl.to("#s3-d3 .st", { opacity: 1, duration: 0.3 }, 22.0);
+      tl.to("#s3-d3", { borderColor: "#F2A20F", boxShadow: "0 0 0 8px rgba(255,186,56,0.35)", duration: 0.4 }, 22.0);
+      MOVA.blurIn(tl, "#s3-n2", 22.0, 0.25);
+      // physio: the video nobody watched yet
+      MOVA.blurOut(tl, "#s3-n2", 24.8);
+      tl.to("#s3-d4 .q", { opacity: 0, duration: 0.2 }, 24.95);
+      tl.to("#s3-d4 .st", { opacity: 1, duration: 0.3 }, 25.1);
+      MOVA.blurIn(tl, "#s3-n3", 25.1, 0.25);
+      MOVA.blurOut(tl, "#s3-n3", 30.3);
+      // the week resets to open questions: s4 opens on exactly this frame, then ticks them
+      tl.to(".s3-day .st", { opacity: 0, duration: 0.3, ease: "power2.in" }, 30.45);
+      tl.set("#s3-d0 .st", { opacity: 1 }, 30.45);
+      tl.to("#s3-d2", { backgroundColor: "#ffffff", boxShadow: "0 12px 28px rgba(20,48,42,.08)", duration: 0.4 }, 30.5);
+      tl.to("#s3-d3", { borderColor: "#cdd9d3", boxShadow: "0 12px 28px rgba(20,48,42,.08)", duration: 0.4 }, 30.5);
+      tl.to(".s3-day .q", { opacity: 1, duration: 0.35, ease: "power2.out", stagger: 0.04 }, 30.65);
+      // motion while the narration holds each card
+      tl.fromTo("#s3-num", { scale: 1 }, { scale: 1.1, duration: 5.4, ease: "sine.inOut" }, 1.3); // slow push on 8,3
+      MOVA.breathe(tl, "#s3-num b", 1.6, 6.6, { amt: 0.04, period: 1.25 });
+      const filled = Array.from({ length: 73 }, (_, i) => "#s3-g" + i);
+      tl.to(filled, { opacity: 0.45, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", stagger: 0.016 }, 10.0); // a wave runs through the 73
+      tl.to(filled, { opacity: 0.45, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", stagger: 0.016 }, 11.2);
+      MOVA.breathe(tl, "#s3-bar .s3-hl", 10.1, 12.3, { amt: 0.04, period: 0.7 });
+      MOVA.bob(tl, ".s3-day .q", 13.4, 30.3, { amp: 4, rot: 8, period: 1.4 });
+      MOVA.bob(tl, ".s3-n svg", 13.8, 30.3, { amp: 4, rot: 6, period: 1.6 });
+      MOVA.breathe(tl, "#s3-d1, #s3-d2", 18.4, 21.6, { amt: 0.03, period: 1.0 });
+      MOVA.breathe(tl, "#s3-d3", 22.4, 24.8, { amt: 0.04, period: 0.8 });
+      MOVA.bob(tl, "#s3-d3 .st svg", 22.4, 30.3, { amp: 2, rot: 5, period: 0.9 });
+      MOVA.breathe(tl, "#s3-d4", 25.5, 30.3, { amt: 0.035, period: 0.9 });
+      MOVA.alive(tl, "#s3-stage", 31.4); // slow camera drift + ambient orbs: no frame sits still
+      window.__timelines["s3"] = tl;
+    })();
+  </script>
+</template>

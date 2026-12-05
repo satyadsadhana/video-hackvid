@@ -1,0 +1,131 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground); overflow: hidden; }
+    #s8-stage { position: absolute; inset: 0; }
+    /* headlines: same per-word reveal and amber marker as s1 / s5 / s6b */
+    .s8-h { position: absolute; left: 110px; top: 170px; font: 600 72px var(--font-display); line-height: 1.08; white-space: nowrap; }
+    .s8-h small { display: block; margin-top: 22px; font: 600 34px var(--font-body); color: var(--ink-2); line-height: 1.3; }
+    .s8-h .hl { display: inline-block; line-height: 1; padding: 4px 12px 8px; border-radius: 14px; background: linear-gradient(#FFBA38, #FFBA38) no-repeat 0 0 / 0% 100%; }
+    #s8-h1 { top: 390px; white-space: normal; width: 860px; }
+    /* boxes: the s6b box language (white, soft border, teal icon; key items get the teal border) */
+    .s8-box { position: absolute; background: #fff; border: 3px solid #cdd9d3; border-radius: 22px; box-shadow: 0 12px 28px rgba(20,48,42,.08); display: flex; align-items: center; gap: 22px; }
+    .s8-box.k { border-color: var(--teal); border-width: 4px; }
+    .s8-box svg { width: 44px; height: 44px; flex: none; }
+    .s8-pill { margin-left: auto; padding: 6px 16px 8px; border-radius: 999px; background: #e3f4ef; font: 700 28px var(--font-body); color: var(--teal-d); white-space: nowrap; }
+    /* 1 · components */
+    .s8-brick { left: 1060px; width: 750px; height: 104px; padding: 0 26px; font: 600 34px var(--font-display); }
+    /* 2 · 24-hour roadmap */
+    #s8-tlw { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+    .s8-node { position: absolute; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: #fff; border: 6px solid var(--teal); display: flex; align-items: center; justify-content: center; font: 600 38px var(--font-display); color: var(--teal-d); box-shadow: 0 10px 24px rgba(20,48,42,.1); }
+    .s8-cp { width: 380px; height: 200px; top: 560px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; padding: 0 30px; }
+    .s8-cp b { font: 700 28px var(--font-body); color: var(--teal-d); }
+    .s8-cp p { font: 600 34px var(--font-display); line-height: 1.15; }
+    /* 3 · evaluation gates */
+    .s8-g { left: 110px; width: 1700px; height: 118px; padding: 0 32px; }
+    .s8-g b { width: 500px; font: 600 38px var(--font-display); }
+    .s8-g span { flex: 1; font: 800 36px var(--font-body); color: var(--teal-d); }
+    .s8-g small { font: 600 28px var(--font-body); color: var(--ink-2); text-align: right; }
+    /* 4 · honest about limits */
+    .s8-c { top: 400px; width: 760px; height: 300px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; padding: 0 44px; }
+    .s8-c i { font: 800 28px var(--font-body); font-style: normal; letter-spacing: .06em; color: var(--ink-2); }
+    .s8-c.k i { color: var(--teal-d); }
+    .s8-c b { font: 600 48px var(--font-display); line-height: 1.12; }
+    .s8-c small { font: 600 30px var(--font-body); color: var(--ink-2); line-height: 1.3; }
+    /* hidden at frame 0 */ .s8-h, .s8-box, .s8-node, #s8-tlw path, #s8-arw path { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s8" data-width="1920" data-height="1080">
+    <div id="s8-stage" class="clip" data-hold data-start="0" data-duration="27" data-track-index="0">
+      <!-- 1 · components -->
+      <div class="s8-h" id="s8-h1"><span class="w">Hampir</span> <span class="w">semua</span> <span class="w">komponen</span> <span class="w">sudah</span> <span class="w">tersedia</span><small>Kerja utama di Hacking Day: merangkai dan menguji</small></div>
+      <div class="s8-box s8-brick k" style="top:180px"><svg viewBox="0 0 44 44" fill="none" stroke="#0B7C77" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="8" r="4"/><path d="M10 18l12-3 12 3M22 15v12M22 27l-7 12M22 27l7 12"/></svg>MediaPipe Pose<span class="s8-pill">smartphone</span></div>
+      <div class="s8-box s8-brick k" style="top:300px"><svg viewBox="0 0 44 44" fill="none" stroke="#0B7C77" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="8" r="4"/><circle cx="11" cy="22" r="4"/><circle cx="33" cy="22" r="4"/><circle cx="6" cy="37" r="3.5"/><circle cx="18" cy="37" r="3.5"/><circle cx="33" cy="37" r="3.5"/><path d="M19 11l-5 8M25 11l5 8M9 26l-2 7M13 26l3 7M33 26v7"/></svg>Random Forest → ONNX<span class="s8-pill">smartphone</span></div>
+      <div class="s8-box s8-brick" style="top:420px"><svg viewBox="0 0 44 44" fill="none" stroke="#0B7C77" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="26" height="19" rx="3"/><path d="M12 34h10M17 27v7"/><rect x="28" y="16" width="12" height="22" rx="3"/></svg>Next.js PWA<span class="s8-pill">pasien + dashboard</span></div>
+      <div class="s8-box s8-brick" style="top:540px"><svg viewBox="0 0 44 44" fill="none" stroke="#0B7C77" stroke-width="3.5" stroke-linecap="round"><ellipse cx="22" cy="11" rx="13" ry="5"/><path d="M9 11v22c0 3 6 5 13 5s13-2 13-5V11M9 22c0 3 6 5 13 5s13-2 13-5"/></svg>Supabase + Vercel<span class="s8-pill">server</span></div>
+      <div class="s8-box s8-brick" style="top:660px"><svg viewBox="0 0 44 44" fill="none" stroke="#0B7C77" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 5l3.5 10L36 18l-10.5 3.5L22 32l-3.5-10.5L8 18l10.5-3z"/><path d="M34 30l1.5 4 4 1.5-4 1.5L34 41l-1.5-4-4-1.5 4-1.5z"/></svg>GPT-6 Luna<span class="s8-pill">ringkasan</span></div>
+      <div class="s8-box s8-brick" style="top:780px"><svg viewBox="0 0 44 44" fill="none" stroke="#0B7C77" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17h7l9-8v26l-9-8H6z"/><path d="M29 16a8 8 0 0 1 0 12M33 11a14 14 0 0 1 0 22"/></svg>Text-to-speech<span class="s8-pill">±60 klip audio</span></div>
+
+      <!-- 2 · 24-hour roadmap, built node -> segment -> node -->
+      <div class="s8-h" id="s8-h2"><span class="w">Hacking</span> <span class="w">Day:</span> <span class="w">satu</span> <span class="w">siklus</span> <span class="w">utuh</span> <span class="w">dalam</span> <span class="w"><span class="hl">24 jam</span></span></div>
+      <svg id="s8-tlw" viewBox="0 0 1920 1080">
+        <g fill="none" stroke="#0AAFA0" stroke-width="10" stroke-linecap="round">
+          <path id="s8-s1" d="M346 440 H694"/><path id="s8-s2" d="M786 440 H1134"/><path id="s8-s3" d="M1226 440 H1574"/>
+        </g>
+      </svg>
+      <div class="s8-node" style="left:300px;top:440px">1</div>
+      <div class="s8-node" style="left:740px;top:440px">2</div>
+      <div class="s8-node" style="left:1180px;top:440px">3</div>
+      <div class="s8-node" style="left:1620px;top:440px">4</div>
+      <div class="s8-box s8-cp k" style="left:110px"><b>jam 0–6</b><p>MediaPipe di smartphone, klip audio</p></div>
+      <div class="s8-box s8-cp" style="left:550px"><b>jam 6–12</b><p>Hitung repetisi, aturan, kartu pasien</p></div>
+      <div class="s8-box s8-cp" style="left:990px"><b>jam 12–18</b><p>Latih dan uji model, skeleton replay</p></div>
+      <div class="s8-box s8-cp k" style="left:1430px"><b>jam 18–24</b><p>Uji gerbang evaluasi, code freeze</p></div>
+
+      <!-- 3 · evaluation gates -->
+      <div class="s8-h" id="s8-h3"><span class="w">Batas</span> <span class="w">lulus</span> <span class="w">ditetapkan</span> <span class="w"><span class="hl">sebelum</span></span> <span class="w">diuji</span></div>
+      <div class="s8-box s8-g" style="top:330px"><svg viewBox="0 0 44 44" fill="none" stroke="#0B7C77" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 36h28M8 36L30 10"/><path d="M18 36a10 10 0 0 0-3-7"/></svg><b>Sudut dan jangkauan</b><span>selisih ≤5° · ≤10% panjang lengan</span><small>16 pasang goniometer/meteran</small></div>
+      <div class="s8-box s8-g" style="top:466px"><svg viewBox="0 0 44 44" fill="none" stroke="#0B7C77" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M36 16A15 15 0 0 0 9 14M8 28a15 15 0 0 0 27 2"/><path d="M9 6v8h8M35 38v-8h-8"/></svg><b>Hitung repetisi</b><span>tepat ±1 pada ≥95% set</span><small>160 repetisi forward-back</small></div>
+      <div class="s8-box s8-g" style="top:602px"><svg viewBox="0 0 44 44" fill="none" stroke="#0B7C77" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 32a16 16 0 1 1 32 0"/><path d="M22 32l8-10"/><circle cx="22" cy="32" r="2.5"/></svg><b>Kecepatan di smartphone</b><span>≥15 FPS · audio &lt;1 detik</span><small>Android kelas bawah</small></div>
+      <div class="s8-box s8-g k" style="top:738px"><svg viewBox="0 0 44 44" fill="none" stroke="#0B7C77" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 5l14 5v10c0 9-6 15-14 19C14 35 8 29 8 20V10z"/><path d="M15 21l5 5 9-10"/></svg><b>Keselamatan</b><span>10/10 keluhan menghentikan latihan</span><small>dan memberi tahu fisioterapis</small></div>
+
+      <!-- 4 · honest about limits -> pilot -->
+      <div class="s8-h" id="s8-h4"><span class="w">Jujur</span> <span class="w">soal</span> <span class="w">batasnya</span></div>
+      <div class="s8-box s8-c" style="left:110px"><i>SEKARANG</i><b>4 anggota sehat menirukan gerakan</b><small>membuktikan kelayakan teknis, belum akurasi pada pasien</small></div>
+      <svg id="s8-arw" style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible" viewBox="0 0 1920 1080">
+        <path id="s8-aw" d="M890 550 H1026" fill="none" stroke="#0AAFA0" stroke-width="8" stroke-linecap="round"/>
+        <path id="s8-ah" d="M1022 534 L1046 550 L1022 566 Z" fill="#0AAFA0"/>
+      </svg>
+      <div class="s8-box s8-c k" style="left:1050px"><i>PILOT</i><b>3 bulan · 1 klinik mitra · 15–20 pasien</b><small>izin KEPK · uji kelayakan, bukan efektivitas</small></div>
+      <div id="s8-chap" class="chap">Kelayakan &amp; dampak</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.set(".s8-h, .s8-box, .s8-node, #s8-tlw path, #s8-arw path", { opacity: 0 }, 0);
+      const pop = (sel, at, stagger = 0) => tl.fromTo(sel, { opacity: 0, scale: 0.86, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.7)", stagger }, at);
+      const head = (id, at) => { tl.set(id, { opacity: 1 }, at); MOVA.words(tl, id, at, 0.09); };
+      const out = (sel, at) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power3.in" }, at);
+      const wire = (id, at, d = 0.4) => {
+        const L = document.querySelector(id).getTotalLength();
+        tl.fromTo(id, { opacity: 1, strokeDasharray: `${L} ${L}`, strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, at);
+      };
+      MOVA.chapter(tl, "#s8-chap", 0.2);
+      // 1 · components: the parts stack up one by one, smartphone parts first
+      head("#s8-h1", 0.5);
+      tl.fromTo("#s8-h1 small", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.2);
+      pop(".s8-brick", 1.1, 0.28);
+      out("#s8-h1, .s8-brick", 6.6);
+      // 2 · 24-hour roadmap: node -> card -> segment -> next node
+      head("#s8-h2", 7.0);
+      tl.to("#s8-h2 .hl", { backgroundSize: "100% 100%", duration: 0.5, ease: "power3.out" }, 7.7);
+      const nodes = gsap.utils.toArray(".s8-node"), cps = gsap.utils.toArray(".s8-cp");
+      nodes.forEach((n, i) => {
+        const at = 7.5 + i * 0.8;
+        tl.fromTo(n, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, at);
+        pop(cps[i], at + 0.15);
+        if (i < 3) wire(`#s8-s${i + 1}`, at + 0.4, 0.4);
+      });
+      out("#s8-h2, .s8-node, .s8-cp, #s8-tlw path", 11.9);
+      // 3 · evaluation gates
+      head("#s8-h3", 12.3);
+      tl.to("#s8-h3 .hl", { backgroundSize: "100% 100%", duration: 0.5, ease: "power3.out" }, 12.9);
+      pop(".s8-g", 13.0, 0.9);
+      out("#s8-h3, .s8-g", 18.4);
+      // 4 · honest about limits: "now" card, wire draws, then the pilot card
+      head("#s8-h4", 18.8);
+      pop(".s8-c:not(.k)", 19.2);
+      wire("#s8-aw", 21.6, 0.4); // pilot lands as the narration says it
+      tl.fromTo("#s8-ah", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)" }, 21.95);
+      pop(".s8-c.k", 22.1);
+      tl.to("#s8-stage", { opacity: 0, duration: 0.25 }, 26.7);
+      MOVA.bob(tl, ".s8-brick svg", 1.4, 6.6, { amp: 3, rot: 7, period: 1.4 });
+      MOVA.breathe(tl, ".s8-node", 10.4, 11.9, { amt: 0.08, period: 0.5 });
+      MOVA.bob(tl, ".s8-g svg", 13.4, 18.4, { amp: 3, rot: 7, period: 1.4 });
+      MOVA.breathe(tl, "#s8-h3 .hl", 13.4, 18.3, { amt: 0.05, period: 0.9 });
+      MOVA.flow(tl, "#s8-aw", 22.4, 26.6, { count: 1, period: 1.2, r: 9 });
+      MOVA.breathe(tl, ".s8-c.k", 22.8, 26.6, { amt: 0.02, period: 1.1 });
+      MOVA.alive(tl, "#s8-stage", 27); // slow camera drift + ambient orbs: no frame sits still
+      window.__timelines["s8"] = tl;
+    })();
+  </script>
+</template>

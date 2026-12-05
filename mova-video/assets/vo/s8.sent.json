@@ -1,0 +1,25 @@
+{
+ "duration": 19.44,
+ "sentences": [
+  {
+   "start": 0.0,
+   "end": 2.032,
+   "text": "Lalu, apakah MOVA layak dibangun?"
+  },
+  {
+   "start": 2.599,
+   "end": 8.375,
+   "text": "Hampir semua komponennya sudah tersedia, jadi di Hacking Day, tim fokus merangkai dan menguji satu siklus ini."
+  },
+  {
+   "start": 8.866,
+   "end": 12.065,
+   "text": "Setiap klaim punya batas lulus yang ditetapkan sebelum diuji."
+  },
+  {
+   "start": 12.538,
+   "end": 19.19,
+   "text": "Data awal dari empat anggota sehat baru membuktikan kelayakan teknis, lalu MOVA diuji lewat pilot tiga bulan di satu klinik mitra."
+  }
+ ]
+}

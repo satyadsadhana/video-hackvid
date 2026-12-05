@@ -1,0 +1,137 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground); overflow: hidden; }
+    #s9-stage { position: absolute; inset: 0; }
+    /* headlines and boxes: the same language as s6b / s8 */
+    .s9-h { position: absolute; left: 110px; top: 170px; font: 600 72px var(--font-display); line-height: 1.08; white-space: nowrap; }
+    .s9-h .hl, .s9-hl { display: inline-block; line-height: 1; padding: 4px 12px 8px; border-radius: 14px; background: linear-gradient(#FFBA38, #FFBA38) no-repeat 0 0 / 0% 100%; }
+    .s9-box { position: absolute; background: #fff; border: 3px solid #cdd9d3; border-radius: 22px; box-shadow: 0 12px 28px rgba(20,48,42,.08); }
+    .s9-box.k { border-color: var(--teal); border-width: 4px; }
+    .s9-note { position: absolute; font: 600 30px var(--font-body); color: var(--ink-2); }
+    #s9-wires { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+    /* 1 · B2B2C */
+    .s9-node { top: 400px; width: 380px; height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+    .s9-node b { font: 600 42px var(--font-display); line-height: 1.1; }
+    .s9-node small { padding: 6px 18px 8px; border-radius: 999px; background: #e3f4ef; font: 700 28px var(--font-body); color: var(--teal-d); }
+    .s9-node svg { width: 88px; height: 88px; }
+    .s9-lab { position: absolute; width: 280px; text-align: center; font: 700 30px var(--font-body); color: var(--teal-d); line-height: 1.15; }
+    /* 2 · tiers as steps */
+    .s9-t { bottom: 250px; width: 380px; padding: 30px 34px; display: flex; flex-direction: column; gap: 8px; border-radius: 22px 22px 0 0; border-bottom: 0; }
+    .s9-t b { font: 600 66px var(--font-display); line-height: 1; }
+    .s9-t span { font: 700 32px var(--font-body); color: var(--ink-2); }
+    #s9-floor { position: absolute; left: 110px; top: 830px; width: 1220px; height: 6px; background: #9fb0a5; border-radius: 3px; }
+    #s9-cmp { left: 1400px; top: 430px; width: 410px; padding: 30px 30px; display: flex; flex-direction: column; gap: 12px; }
+    #s9-cmp svg { width: 44px; height: 44px; }
+    #s9-cmp b { font: 600 36px var(--font-display); line-height: 1.2; }
+    #s9-cmp small { font: 600 28px var(--font-body); color: var(--ink-2); line-height: 1.3; }
+    /* 3 · break-even */
+    #s9-base { position: absolute; left: 110px; top: 834px; width: 1000px; height: 6px; background: #9fb0a5; border-radius: 3px; }
+    .s9-col { position: absolute; top: auto; bottom: 246px; width: 170px; border-radius: 18px 18px 0 0; background: var(--teal); transform-origin: 50% 100%; display: flex; justify-content: center; padding-top: 18px; font: 800 30px var(--font-body); color: #fff; }
+    .s9-col-l { position: absolute; top: 852px; width: 170px; text-align: center; font: 700 30px var(--font-body); color: var(--ink-2); }
+    #s9-cost { position: absolute; left: 110px; top: 570px; width: 1000px; border-top: 5px dashed var(--ink); }
+    #s9-cost span { position: absolute; left: 0; top: -58px; padding: 4px 14px 6px; border-radius: 10px; background: rgba(255,255,255,.9); font: 700 30px var(--font-body); white-space: nowrap; }
+    #s9-three { left: 1250px; top: 330px; width: 560px; padding: 40px 44px; display: flex; flex-direction: column; gap: 10px; }
+    #s9-three b { align-self: flex-start; font: 600 190px var(--font-display); line-height: .9; padding: 10px 40px 26px; }
+    #s9-three span { font: 600 48px var(--font-display); line-height: 1.1; }
+    #s9-three small { font: 600 30px var(--font-body); color: var(--ink-2); line-height: 1.3; }
+    /* 4 · market funnel */
+    .s9-f { position: absolute; height: 190px; display: flex; align-items: center; justify-content: space-between; padding: 0 100px; color: #fff; clip-path: polygon(0 0, 100% 0, calc(100% - 60px) 100%, 60px 100%); }
+    .s9-f b { font: 600 60px var(--font-display); }
+    .s9-f span { font: 800 36px var(--font-body); text-align: right; }
+    .s9-f small { display: block; margin-top: 4px; font: 600 30px var(--font-body); opacity: .92; }
+    /* hidden at frame 0 */ .s9-h, .s9-box, .s9-lab, .s9-note, #s9-wires path, #s9-floor, #s9-base, #s9-cost, .s9-col, .s9-col-l, .s9-f { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s9" data-width="1920" data-height="1080">
+    <div id="s9-stage" class="clip" data-hold data-start="0" data-duration="28" data-track-index="0">
+      <!-- 1 · B2B2C: box -> wire -> box -->
+      <div class="s9-h" id="s9-h1"><span class="w">Model</span> <span class="w">bisnis</span> <span class="w"><span class="hl">B2B2C</span></span></div>
+      <svg id="s9-wires" viewBox="0 0 1920 1080">
+        <g fill="none" stroke="#0AAFA0" stroke-width="7" stroke-linecap="round"><path id="s9-w1" d="M500 600 H752"/><path id="s9-w2" d="M1160 600 H1412"/></g>
+        <g fill="#0AAFA0"><path id="s9-a1" d="M748 586 L770 600 L748 614 Z"/><path id="s9-a2" d="M1408 586 L1430 600 L1408 614 Z"/></g>
+      </svg>
+      <div class="s9-box s9-node" id="s9-n1" style="left:110px"><svg viewBox="0 0 96 96" fill="none" stroke="#0B7C77" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 84V36l34-20 34 20v48"/><path d="M38 84V58h20v26M48 30v14M41 37h14"/></svg><b>Klinik</b><small>berlangganan</small></div>
+      <div class="s9-lab" style="left:495px;top:540px">langganan</div>
+      <div class="s9-box s9-node k" id="s9-n2" style="left:770px"><img src="assets/brand/logo-mova.svg" style="width:140px;height:140px" alt="MOVA" /><b>MOVA</b></div>
+      <div class="s9-lab" style="left:1155px;top:500px">pendamping<br>latihan</div>
+      <div class="s9-box s9-node" id="s9-n3" style="left:1430px"><svg viewBox="0 0 96 96" fill="none" stroke="#0B7C77" stroke-width="5" stroke-linecap="round"><circle cx="34" cy="28" r="10"/><circle cx="64" cy="32" r="9"/><path d="M18 84V60c0-9 7-15 16-15s16 6 16 15v24M50 84V62c0-8 6-13 14-13s14 5 14 13v22"/></svg><b>Pasien + keluarga</b><small>gratis</small></div>
+
+      <!-- 2 · tiers as steps -->
+      <div class="s9-h" id="s9-h2"><span class="w">Langganan</span> <span class="w">klinik</span> <span class="w">per</span> <span class="w">bulan</span></div>
+      <div class="s9-box s9-t" style="left:110px;height:200px"><b>Rp250 rb</b><span>≤10 pasien aktif</span></div>
+      <div class="s9-box s9-t k" style="left:530px;height:300px"><b>Rp500 rb</b><span>11–30 pasien aktif</span></div>
+      <div class="s9-box s9-t" style="left:950px;height:400px"><b>Rp750 rb</b><span>&gt;30 pasien aktif</span></div>
+      <div id="s9-floor"></div>
+      <div class="s9-box" id="s9-cmp"><svg viewBox="0 0 44 44" fill="none" stroke="#0B7C77" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="32" height="28" rx="4"/><path d="M22 16v16M14 24h16"/></svg><b>≈ 2–3 sesi fisioterapi di RS swasta Surabaya</b><small>mulai Rp155–265 rb per sesi</small></div>
+      <div class="s9-note" id="s9-tier-note" style="left:110px;top:866px">Biaya variabel &lt; Rp1.000 per pasien per bulan</div>
+
+      <!-- 3 · break-even -->
+      <div class="s9-h" id="s9-h3"><span class="w">Kapan</span> <span class="w">balik</span> <span class="w">modal?</span></div>
+      <div id="s9-base"></div>
+      <div class="s9-col" style="left:180px;height:126px">Rp485 rb</div>
+      <div class="s9-col" style="left:420px;height:252px">Rp970 rb</div>
+      <div class="s9-col" style="left:660px;height:378px;background:#FFBA38;color:var(--ink)">Rp1,46 jt</div>
+      <div class="s9-col" style="left:900px;height:504px;opacity:.45"></div>
+      <div class="s9-col-l" style="left:180px">1 klinik</div><div class="s9-col-l" style="left:420px">2</div><div class="s9-col-l" style="left:660px">3</div><div class="s9-col-l" style="left:900px">4</div>
+      <div id="s9-cost"><span>biaya tetap teknologi ±Rp1 juta/bulan</span></div>
+      <div class="s9-box k" id="s9-three"><b class="s9-hl">3</b><span>klinik: titik impas</span><small>margin ±Rp485 rb per klinik (paket menengah, 15 pasien)</small></div>
+
+      <!-- 4 · market funnel -->
+      <div class="s9-h" id="s9-h4"><span class="w">Pasar:</span> <span class="w">dari</span> <span class="w">Indonesia</span> <span class="w">ke</span> <span class="w">Surabaya</span></div>
+      <div class="s9-f" style="top:320px;left:140px;width:1640px;background:#0b7c77"><b>TAM</b><span>±1,81 juta penyintas stroke<small>±Rp724 miliar per tahun · Indonesia</small></span></div>
+      <div class="s9-f" style="top:540px;left:310px;width:1300px;background:#0aafa0"><b>SAM</b><span>±21 ribu<small>±Rp8,4 miliar · Kota Surabaya</small></span></div>
+      <div class="s9-f" style="top:760px;left:460px;width:1000px;background:#FFBA38;color:var(--ink)"><b>SOM</b><span>±300 pasien<small>20 klinik × 15 · 3 tahun · ±Rp120 juta</small></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.set(".s9-h, .s9-box, .s9-lab, .s9-note, #s9-wires path, #s9-floor, #s9-base, #s9-cost, .s9-col, .s9-col-l, .s9-f", { opacity: 0 }, 0);
+      const pop = (sel, at, stagger = 0) => tl.fromTo(sel, { opacity: 0, scale: 0.86, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.7)", stagger }, at);
+      const head = (id, at) => { tl.set(id, { opacity: 1 }, at); MOVA.words(tl, id, at, 0.09); };
+      const mark = (sel, at) => tl.to(sel, { backgroundSize: "100% 100%", duration: 0.5, ease: "power3.out" }, at);
+      const out = (sel, at) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power3.in" }, at);
+      const wire = (id, head, at, d = 0.4) => {
+        const L = document.querySelector(id).getTotalLength();
+        tl.fromTo(id, { opacity: 1, strokeDasharray: `${L} ${L}`, strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, at);
+        tl.fromTo(head, { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)" }, at + d - 0.05);
+      };
+      // 1 · B2B2C: clinic -> (subscribes) -> MOVA -> (exercise companion) -> patient + family
+      head("#s9-h1", 0.3); mark("#s9-h1 .hl", 0.75);
+      pop("#s9-n1", 0.9);
+      wire("#s9-w1", "#s9-a1", 1.4); tl.fromTo("#s9-stage > .s9-lab", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 1.0 }, 1.5);
+      pop("#s9-n2", 1.85);
+      wire("#s9-w2", "#s9-a2", 2.4);
+      pop("#s9-n3", 2.85);
+      out("#s9-h1, .s9-node, .s9-lab, #s9-wires path", 5.6);
+      // 2 · tiers rise as steps, the middle tier marked
+      head("#s9-h2", 6.0);
+      tl.fromTo("#s9-floor", { opacity: 0, scaleX: 0, transformOrigin: "0 50%" }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "power2.out" }, 6.2);
+      tl.fromTo(".s9-t", { opacity: 1, scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.6, ease: "expo.out", stagger: 0.35 }, 6.4);
+      tl.fromTo(".s9-t b, .s9-t span", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.12 }, 6.8);
+      pop("#s9-cmp", 8.4);
+      tl.fromTo("#s9-tier-note", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 9.6);
+      out("#s9-h2, .s9-t, #s9-floor, #s9-cmp, #s9-tier-note", 12.6);
+      // 3 · break-even: cost line, columns one per clinic, the third crosses it
+      head("#s9-h3", 13.0);
+      tl.fromTo("#s9-base", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 13.1);
+      tl.fromTo(".s9-col-l", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.1 }, 13.2);
+      tl.fromTo("#s9-cost", { opacity: 0, clipPath: "inset(-80px 100% -10px 0)" }, { opacity: 1, clipPath: "inset(-80px 0% -10px 0)", duration: 0.6, ease: "power2.out" }, 13.3);
+      tl.fromTo(".s9-col", { opacity: 0, scaleY: 0 }, { opacity: (i) => (i === 3 ? 0.45 : 1), scaleY: 1, duration: 0.5, ease: "expo.out", stagger: 0.55 }, 14.0);
+      pop("#s9-three", 15.6);
+      mark("#s9-three .s9-hl", 15.9);
+      out("#s9-h3, #s9-base, .s9-col, .s9-col-l, #s9-cost, #s9-three", 19.6);
+      // 4 · funnel narrows to the obtainable share
+      head("#s9-h4", 20.0);
+      tl.fromTo(".s9-f", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out", stagger: 0.9 }, 20.5);
+      tl.to("#s9-stage", { opacity: 0, duration: 0.25 }, 27.7);
+      MOVA.flow(tl, "#s9-w1", 2.0, 5.6, { count: 1, period: 1.2, r: 9 });
+      MOVA.flow(tl, "#s9-w2", 2.9, 5.6, { count: 1, period: 1.2, r: 9 });
+      MOVA.bob(tl, ".s9-node svg, .s9-node img", 1.4, 5.6, { amp: 4, rot: 5, period: 1.4 });
+      MOVA.bob(tl, "#s9-cmp svg", 8.9, 12.6, { amp: 3, rot: 8, period: 1.2 });
+      MOVA.breathe(tl, "#s9-three .s9-hl", 16.4, 19.5, { amt: 0.08, period: 0.8 });
+      MOVA.breathe(tl, "#s9-three", 16.4, 19.5, { amt: 0.015, period: 1.2 });
+      MOVA.alive(tl, "#s9-stage", 28); // slow camera drift + ambient orbs: no frame sits still
+      window.__timelines["s9"] = tl;
+    })();
+  </script>
+</template>

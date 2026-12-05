@@ -1,0 +1,228 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground); overflow: hidden; }
+    #s6b-stage { position: absolute; inset: 0; }
+    #s6b-gl, #s6b-ov { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #s6b-flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    #s6b-rec { position: absolute; right: 110px; top: 70px; display: flex; align-items: center; gap: 12px; font: 700 26px var(--font-body); color: #fff; background: rgba(20,48,42,.72); padding: 8px 16px; border-radius: 12px; opacity: 0; }
+    #s6b-rec i { width: 14px; height: 14px; border-radius: 50%; background: var(--coral); display: block; }
+    .s6b-pan { position: absolute; left: 110px; top: 190px; width: 620px; background: rgba(255,255,255,.95); border-radius: 26px; padding: 30px 34px; box-shadow: 0 16px 40px rgba(20,48,42,.12); }
+    .s6b-pan h3 { font: 600 40px var(--font-display); line-height: 1.12; }
+    .s6b-pan h3 em { font-style: normal; color: var(--teal-d); }
+    .s6b-kv { margin-top: 24px; display: flex; gap: 40px; }
+    .s6b-kv div { font: 700 26px var(--font-body); color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; }
+    .s6b-kv b { display: block; margin-top: 4px; font: 600 76px var(--font-display); color: var(--ink); letter-spacing: 0; text-transform: none; }
+    .s6b-kv small { font: 400 26px var(--font-body); text-transform: none; letter-spacing: 0; }
+    #s6b-gauge { position: absolute; left: 1190px; top: 760px; width: 620px; background: rgba(255,255,255,.95); border-radius: 20px; padding: 18px 24px 52px; }
+    #s6b-gauge p { font: 600 34px var(--font-display); white-space: nowrap; }
+    #s6b-track { position: relative; margin-top: 18px; height: 14px; border-radius: 7px; background: #dfe6e1; }
+    #s6b-th { position: absolute; left: 50%; top: -14px; width: 4px; height: 42px; background: var(--teal-d); border-radius: 2px; }
+    #s6b-th span { position: absolute; top: 46px; left: -40px; width: 84px; text-align: center; font: 700 26px var(--font-body); color: var(--teal-d); }
+    #s6b-nd { position: absolute; left: 0; top: -8px; width: 30px; height: 30px; margin-left: -15px; border-radius: 50%; background: #F2A20F; border: 4px solid #fff; box-shadow: 0 2px 6px rgba(20,48,42,.25); }
+    #s6b-fill { position: absolute; left: 0; top: 0; height: 14px; border-radius: 7px; background: #FFBA38; width: 100%; transform-origin: 0 50%; }
+    #s6b-gauge .hl { display: inline-block; line-height: 1; padding: 3px 9px 5px; border-radius: 10px; background: #FFBA38; }
+    #s6b-flow { position: absolute; left: 110px; top: 150px; width: 680px; }
+    .s6b-b { position: relative; background: #fff; border-radius: 22px; padding: 18px 24px; margin-bottom: 26px; box-shadow: 0 10px 26px rgba(20,48,42,.1); }
+    .s6b-b b { display: block; font: 600 34px var(--font-display); line-height: 1.15; }
+    .s6b-b span { display: block; margin-top: 6px; font: 400 26px var(--font-body); color: var(--ink-2); }
+    .s6b-b::after { content: ""; position: absolute; left: 50%; bottom: -24px; width: 4px; height: 22px; background: #9fb0a5; }
+    .s6b-b.last::after { display: none; }
+    .s6b-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .s6b-chips i { font: 700 24px var(--font-body); font-style: normal; background: #e8eeea; color: var(--ink); border-radius: 8px; padding: 4px 10px; }
+    #s6b-out { display: flex; gap: 16px; }
+    #s6b-out div { flex: 1; border-radius: 18px; padding: 14px 18px; font: 700 26px var(--font-body); line-height: 1.25; }
+    #s6b-yes { background: #dff3ee; color: #0b6e64; }
+    #s6b-no { background: #eceeed; color: #55625c; }
+    #s6b-lock { position: absolute; left: 110px; top: 730px; width: 860px; background: rgba(255,255,255,.95); border-radius: 22px; padding: 20px 26px; display: flex; gap: 20px; align-items: center; }
+    #s6b-lock svg { width: 70px; height: 70px; flex: none; }
+    #s6b-lock b { font: 600 38px var(--font-display); line-height: 1.15; }
+    #s6b-arch { position: absolute; inset: 0; background: #f7f9f8; }
+    .s6b-band { position: absolute; left: 90px; width: 1740px; border: 3px dashed #9cc8be; border-radius: 28px; background: rgba(255,255,255,.45); }
+    .s6b-band h5 { position: absolute; left: 28px; top: 16px; display: flex; align-items: center; gap: 10px; font: 800 28px var(--font-body); color: var(--teal-d); letter-spacing: .05em; }
+    .s6b-band h5 svg { width: 30px; height: 30px; }
+    .s6b-box { position: absolute; width: 380px; height: 150px; background: #fff; border: 3px solid #cdd9d3; border-radius: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; font: 600 29px var(--font-display); line-height: 1.12; padding: 10px 14px; box-shadow: 0 12px 28px rgba(20,48,42,.08); }
+    .s6b-box svg { width: 44px; height: 44px; flex: none; }
+    .s6b-box.k { border-color: var(--teal); border-width: 4px; }
+    .s6b-box.dr { background: #e3f4ef; border-color: var(--teal-d); }
+    #s6b-wires { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+    #s6b-pkt { position: absolute; left: 1120px; top: 300px; width: 380px; background: #fff; border: 4px solid #F2A20F; border-radius: 16px; padding: 10px 16px; font: 700 26px var(--font-body); line-height: 1.25; box-shadow: 0 12px 30px rgba(20,48,42,.18); display: flex; gap: 12px; align-items: center; }
+    #s6b-sum { position: absolute; left: 520px; top: 412px; width: 660px; background: #fff; border-radius: 20px; padding: 18px 22px; box-shadow: 0 18px 40px rgba(20,48,42,.16); border: 3px solid #cdd9d3; }
+    #s6b-sum small { font: 800 22px var(--font-body); color: var(--ink-2); letter-spacing: .05em; }
+    #s6b-sum p { margin-top: 6px; font: 400 28px var(--font-body); line-height: 1.3; }
+    #s6b-sum i { display: inline-block; margin-top: 10px; font: 700 22px var(--font-body); font-style: normal; background: #e8eeea; padding: 4px 10px; border-radius: 8px; }
+    #s6b-vid { position: absolute; left: 1528px; top: 196px; width: 284px; height: 108px; border-radius: 18px; background: #eef1ef; border: 3px dashed #b9c7bf; display: flex; align-items: center; gap: 12px; padding: 0 16px; font: 700 26px var(--font-body); color: var(--ink-2); line-height: 1.2; }
+    #s6b-tag3 { position: absolute; left: 90px; top: 960px; font: 600 34px var(--font-display); color: var(--ink); }
+    /* hidden at frame 0 */ #s6b-p1, #s6b-gauge, #s6b-flow > *, #s6b-lock, #s6b-arch, #s6b-sum, #s6b-tag3, #s6b-pkt, #s6b-rec, .s6b-band, .s6b-box, #s6b-vid, #s6b-wires path { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s6b" data-width="1920" data-height="1080">
+    <div id="s6b-stage" class="clip" data-start="0" data-duration="57" data-track-index="0">
+      <canvas id="s6b-gl" width="1920" height="1080"></canvas>
+      <canvas id="s6b-ov" width="1920" height="1080"></canvas>
+      <div id="s6b-flash"></div>
+      <div id="s6b-rec"><i></i>Kamera smartphone · tampak samping</div>
+
+      <div class="s6b-pan" id="s6b-p1">
+        <h3><em>① MediaPipe</em> menandai 33 titik tubuh</h3>
+        <div class="s6b-kv">
+          <div>Repetisi<b id="s6b-rep">3</b></div>
+          <div>Jangkauan<b id="s6b-reach">0,81</b><small>× panjang lengan</small></div>
+        </div>
+      </div>
+      <div id="s6b-gauge"><p>Badan condong <span class="hl">14°</span> &gt; ambang 10°</p>
+        <div id="s6b-track"><div id="s6b-fill"></div><div id="s6b-th"><span>10°</span></div><div id="s6b-nd"></div></div>
+      </div>
+
+      <div id="s6b-flow">
+        <div class="s6b-b" id="s6b-b1"><b>② Badan condong atau bahu terangkat?</b><span>Saat mendorong ke depan, keduanya sering tertukar</span></div>
+        <div class="s6b-b" id="s6b-b2"><b>2 pengklasifikasi Random Forest</b>
+          <div class="s6b-chips"><i>jangkauan ÷ lengan</i><i>sudut badan</i><i>jarak telinga–bahu</i><i>pergeseran bahu</i><i>sudut siku</i></div></div>
+        <div class="s6b-b" id="s6b-b3"><b>Dipakai bila skor F1 &gt; aturan</b><span>diuji pada orang yang tidak ikut dilatih</span></div>
+        <div class="s6b-b last" id="s6b-b4"><b>Presisi ≥ 0,8?</b>
+          <div id="s6b-out" style="margin-top:12px"><div id="s6b-yes">Ya → isyarat suara singkat</div><div id="s6b-no">Ragu (repetisi 9) → ditandai, tanpa teguran</div></div></div>
+      </div>
+
+      <div id="s6b-lock">
+        <svg viewBox="0 0 70 70" fill="none" stroke="#0B7C77" stroke-width="6" stroke-linecap="round"><rect x="12" y="30" width="46" height="32" rx="8"/><path d="M22 30V22a13 13 0 0 1 26 0v8"/></svg>
+        <b>Analisis gerakan terjadi di smartphone: latihan tetap jalan walau sinyal putus, video tidak keluar</b>
+      </div>
+
+      <div id="s6b-arch">
+        <div class="s6b-band" id="s6b-band1" style="top:100px;height:300px"><h5><svg viewBox="0 0 30 30" fill="none" stroke="#0B7C77" stroke-width="3"><rect x="8" y="3" width="14" height="24" rx="3"/><path d="M13 23h4"/></svg>DI SMARTPHONE PASIEN</h5></div>
+        <div class="s6b-band" id="s6b-band2" style="top:610px;height:300px"><h5><svg viewBox="0 0 30 30" fill="none" stroke="#0B7C77" stroke-width="3"><rect x="4" y="5" width="22" height="8" rx="2"/><rect x="4" y="17" width="22" height="8" rx="2"/></svg>DI SERVER</h5></div>
+        <svg id="s6b-wires" viewBox="0 0 1920 1080" fill="none">
+          <g stroke="#0B7C77" stroke-width="6" stroke-linecap="round">
+            <path id="s6b-w1" d="M528 250 H606"/><path id="s6b-w2" d="M1018 250 H1096"/>
+            <path id="s6b-w3" d="M1310 330 V662" stroke="#F2A20F"/>
+            <path id="s6b-w4" d="M1112 760 H1034"/><path id="s6b-w5" d="M622 760 H544"/>
+          </g>
+          <!-- arrowheads appear the moment each wire finishes drawing -->
+          <g fill="#0B7C77">
+            <path id="s6b-h1" d="M600 236 L620 250 L600 264 Z"/><path id="s6b-h2" d="M1090 236 L1110 250 L1090 264 Z"/>
+            <path id="s6b-h3" d="M1296 656 L1310 678 L1324 656 Z" fill="#F2A20F"/>
+            <path id="s6b-h4" d="M1040 746 L1020 760 L1040 774 Z"/><path id="s6b-h5" d="M550 746 L530 760 L550 774 Z"/>
+          </g>
+        </svg>
+        <div class="s6b-box k" id="s6b-x1" style="left:140px;top:175px"><svg viewBox="0 0 44 44" fill="none" stroke="#0B7C77" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="12" width="34" height="24" rx="6"/><circle cx="22" cy="24" r="7"/><path d="M15 12l3-5h8l3 5"/></svg><span>Kamera membaca titik tubuh</span></div>
+        <div class="s6b-box" id="s6b-x2" style="left:630px;top:175px"><svg viewBox="0 0 44 44" fill="none" stroke="#0B7C77" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 36h28M8 36L30 10"/><path d="M18 36a10 10 0 0 0-3-7"/></svg><span>Hitung sudut, jarak, repetisi</span></div>
+        <div class="s6b-box k" id="s6b-x3" style="left:1120px;top:175px"><svg viewBox="0 0 44 44" fill="none" stroke="#0B7C77" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 5l14 5v10c0 9-6 15-14 19C14 35 8 29 8 20V10z"/><path d="M15 21l5 5 9-10"/></svg><span>Cek gerakan kurang tepat</span></div>
+        <div id="s6b-vid"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0B7C77" stroke-width="4"><rect x="6" y="17" width="28" height="19" rx="5"/><path d="M12 17v-5a8 8 0 0 1 16 0v5"/></svg>rekaman video tetap di sini</div>
+        <div class="s6b-box" id="s6b-x4" style="left:1120px;top:685px"><svg viewBox="0 0 44 44" fill="none" stroke="#0B7C77" stroke-width="3.5" stroke-linecap="round"><ellipse cx="22" cy="11" rx="13" ry="5"/><path d="M9 11v22c0 3 6 5 13 5s13-2 13-5V11M9 22c0 3 6 5 13 5s13-2 13-5"/></svg><span>Simpan angka dan keluhan</span></div>
+        <div class="s6b-box k" id="s6b-x5" style="left:630px;top:685px"><svg viewBox="0 0 44 44" fill="none" stroke="#0B7C77" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 5l3.5 10L36 18l-10.5 3.5L22 32l-3.5-10.5L8 18l10.5-3z"/><path d="M34 30l1.5 4 4 1.5-4 1.5L34 41l-1.5-4-4-1.5 4-1.5z"/></svg><span>GPT-6 Luna: ringkasan hasil latihan</span></div>
+        <div class="s6b-box dr" id="s6b-x6" style="left:140px;top:685px"><svg viewBox="0 0 44 44" fill="none" stroke="#0B7C77" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="13" r="7"/><path d="M8 39c1-8 7-13 14-13s13 5 14 13"/><path d="M30 30v6M27 33h6"/></svg><span>Fisioterapis meninjau, lalu mengatur program</span></div>
+        <div id="s6b-pkt"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#F2A20F" stroke-width="4" stroke-linecap="round"><path d="M8 34h28M8 34V12M16 28l7-9 6 5 8-11"/></svg><span>angka per repetisi + titik tubuh repetisi 7</span></div>
+        <div id="s6b-sum"><small>RINGKASAN 7 HARI · GPT-6 LUNA</small><p>Gerakan kurang tepat tercatat 6 kali (4 bahu terangkat, 2 badan condong)…</p><i>angka diperiksa sistem</i></div>
+        <div id="s6b-tag3">③ Tanpa diagnosis · tanpa mengubah program · identitas disamarkan</div>
+      </div>
+      <div id="s6b-chap" class="chap" style="background:rgba(255,255,255,.9);padding:8px 16px;border-radius:12px">Cara kerja AI</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      MOVA.three(tl, "s6b", 57);
+      tl.set("#s6b-p1, #s6b-gauge, #s6b-flow > *, #s6b-lock, #s6b-arch, #s6b-sum, #s6b-tag3, #s6b-pkt, #s6b-rec, .s6b-band, .s6b-box, #s6b-vid, #s6b-wires path", { opacity: 0 }, 0);
+      // entering the lens
+      tl.to("#s6b-flash", { opacity: 0.85, duration: 0.25, ease: "power2.in" }, 2.85);
+      tl.to("#s6b-flash", { opacity: 0, duration: 0.45, ease: "power2.out" }, 3.15);
+      tl.to("#s6b-rec", { opacity: 1, duration: 0.3 }, 3.4);
+      MOVA.chapter(tl, "#s6b-chap", 3.5);
+      // layer 1
+      tl.fromTo("#s6b-p1", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, 4.6);
+      // the 14° beyond the planted 10°
+      tl.fromTo("#s6b-gauge", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 18.2);
+      tl.fromTo("#s6b-nd", { x: 0 }, { x: 400, duration: 1.0, ease: "power2.out" }, 18.6); // 14° on a 0–20° track (572px wide)
+      tl.fromTo("#s6b-fill", { scaleX: 0 }, { scaleX: 0.7, duration: 1.0, ease: "power2.out" }, 18.6);
+      tl.to("#s6b-p1", { opacity: 0, filter: "blur(8px)", duration: 0.25 }, 21.6);
+      // layer 2: decision flow
+      const box = (id, at) => tl.fromTo(id, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, at);
+      box("#s6b-b1", 22.2); box("#s6b-b2", 25.6); box("#s6b-b3", 28.3); box("#s6b-b4", 31.2); // on the narration
+      tl.fromTo("#s6b-yes", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 32.6);
+      tl.fromTo("#s6b-no", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 34.9);
+      tl.to("#s6b-flow > *, #s6b-gauge, #s6b-rec", { opacity: 0, filter: "blur(8px)", duration: 0.3, stagger: 0.04 }, 38.9);
+      // back out of the lens
+      tl.to("#s6b-flash", { opacity: 0.7, duration: 0.2 }, 39.1);
+      tl.to("#s6b-flash", { opacity: 0, duration: 0.4 }, 39.35);
+      tl.fromTo("#s6b-lock", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 39.9);
+      tl.to("#s6b-lock", { opacity: 0, duration: 0.3 }, 44.0); // gone once the diagram has wiped over it
+      // layer 3: the system, built one step at a time: box -> wire draws -> next box
+      tl.fromTo("#s6b-arch", { opacity: 1, clipPath: "inset(0 0 0 100%)" }, { opacity: 1, clipPath: "inset(0 0 0 0%)", duration: 0.7, ease: "power2.inOut" }, 43.6);
+      tl.set("#s6b-arch", { opacity: 1 }, 43.6);
+      const pop = (id, at) => tl.fromTo(id, { opacity: 0, scale: 0.82, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.7)" }, at);
+      const wire = (id, at, d = 0.4) => {
+        const L = document.querySelector(id).getTotalLength();
+        tl.fromTo(id, { opacity: 1, strokeDasharray: `${L} ${L}`, strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, at);
+        const h = id.replace("-w", "-h");
+        tl.fromTo(h, { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)" }, at + d - 0.05);
+      };
+      tl.fromTo("#s6b-band1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 44.0);
+      pop("#s6b-x1", 44.3); wire("#s6b-w1", 44.8);
+      pop("#s6b-x2", 45.15); wire("#s6b-w2", 45.65);
+      pop("#s6b-x3", 46.0);
+      tl.fromTo("#s6b-vid", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 46.4);
+      // numbers (not video) go down to the server along the amber wire
+      tl.fromTo("#s6b-band2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 46.7);
+      wire("#s6b-w3", 47.0, 0.9);
+      tl.fromTo("#s6b-pkt", { opacity: 0, y: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3 }, 47.0);
+      tl.to("#s6b-pkt", { y: 300, duration: 0.9, ease: "power2.inOut" }, 47.05);
+      tl.to("#s6b-pkt", { opacity: 0, scale: 0.85, duration: 0.25 }, 47.95);
+      pop("#s6b-x4", 47.9); wire("#s6b-w4", 48.35);
+      pop("#s6b-x5", 48.7);
+      // the summary rises out of GPT-6 Luna into the gap between the zones
+      tl.fromTo("#s6b-sum", { opacity: 0, y: 150, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "expo.out" }, 50.4);
+      wire("#s6b-w5", 50.9); pop("#s6b-x6", 51.25);
+      MOVA.blurIn(tl, "#s6b-tag3", 52.6, 0.3);
+      tl.to("#s6b-sum", { x: 1200, opacity: 0, duration: 0.3, ease: "power3.in" }, 56.65);
+      // keep the lens alive: recording dot, the 14°, the box being explained, data flowing through the system
+      tl.fromTo("#s6b-rec i", { opacity: 1 }, { opacity: 0.2, duration: 0.5, ease: "sine.inOut", repeat: 69, yoyo: true }, 3.7);
+      MOVA.breathe(tl, "#s6b-gauge .hl", 19.8, 38.8, { amt: 0.07, period: 0.9 });
+      [["#s6b-b1", 22.9, 25.5], ["#s6b-b2", 26.2, 28.2], ["#s6b-b3", 28.9, 31.1], ["#s6b-b4", 31.9, 38.8]].forEach(([s, a, b]) => MOVA.breathe(tl, s, a, b, { amt: 0.02, period: 1.0 }));
+      MOVA.bob(tl, ".s6b-chips i", 26.2, 38.8, { amp: 3, rot: 2, period: 1.3 });
+      MOVA.breathe(tl, "#s6b-yes", 33.0, 34.8, { amt: 0.05, period: 0.6 });
+      MOVA.breathe(tl, "#s6b-no", 35.3, 38.8, { amt: 0.04, period: 0.8 });
+      MOVA.bob(tl, "#s6b-lock svg", 40.4, 44.0, { amp: 4, rot: 8, period: 0.9 });
+      ["#s6b-w1", "#s6b-w2", "#s6b-w4", "#s6b-w5"].forEach((w) => MOVA.flow(tl, w, 51.6, 56.6, { count: 1, period: 1.1, r: 8 }));
+      MOVA.flow(tl, "#s6b-w3", 51.6, 56.6, { count: 2, period: 1.6, r: 9, color: "#F2A20F" });
+      MOVA.bob(tl, ".s6b-box svg, #s6b-vid svg", 51.6, 56.6, { amp: 3, rot: 6, period: 1.2 });
+      MOVA.alive(tl, "#s6b-stage", 57, { orbs: false, push: 0.03, sway: 0 }); // slow camera drift + ambient orbs: no frame sits still
+      window.__timelines["s6b"] = tl;
+    })();
+  </script>
+  <script type="module">
+    import { mountScene, smooth, CAMS } from "./assets/mova3d.js";
+    // inside the lens the view never sits still: a slow push-in plus a gentle drift (pure function of t)
+    const pov = (t) => {
+      const c = CAMS.phonePOV, k = smooth(Math.min(1, Math.max(0, (t - 4) / 34))), a = smooth(Math.min(1, Math.max(0, (t - 3.3) / 2)));
+      const pos = c.pos.clone();
+      pos.z += a * 0.035 * Math.sin(t * 0.45); pos.y += a * 0.018 * Math.sin(t * 0.33 + 1);
+      return { pos, look: c.look, fov: c.fov - 5 * k };
+    };
+    const REACH = [0.76, 0.79, 0.81, 0.8, 0.78, 0.82, 0.86, 0.77, 0.74, 0.79]; // wireframe D5, set 3
+    const phaseAt = (t) => (t < 16 ? 6.5 - (16 - t) / 3 : t < 38.6 ? 6.5 : 6.5 + (t - 38.6) / 3);
+    const fmt = (v) => v.toFixed(2).replace(".", ",");
+    mountScene("s6b", document.getElementById("s6b-gl"), document.getElementById("s6b-ov"), {}, (t) => {
+      const ph = phaseAt(t);
+      const idx = Math.floor(ph);
+      const s = { ex: "forward", ph, lean: idx === 6 ? 14 : 3, shrug: idx === 3 ? 0.035 : 0, companion: true };
+      // camera: room -> behind the phone -> through the lens -> back out
+      if (t < 2.2) Object.assign(s, { cam: "hero2", cam2: "phoneBack", camMix: smooth(t / 2.2) });
+      else if (t < 3.3) Object.assign(s, { cam: "phoneBack", cam2: "phonePOV", camMix: smooth((t - 2.2) / 1.1), phone: t < 3.0 });
+      else if (t < 39.2) Object.assign(s, { cam: pov(t), phone: false, companion: false });
+      else if (t < 41.1) Object.assign(s, { cam: pov(39.2), cam2: "phoneBack", camMix: smooth((t - 39.2) / 1.9), phone: t > 39.7, companion: t > 39.7 });
+      else Object.assign(s, { cam: "phoneBack", cam2: "hero2", camMix: smooth((t - 41.1) / 3) });
+      // landmarks on while inside the phone
+      if (t >= 3.6 && t < 39.0) {
+        s.skel = 1; s.reveal = Math.min(1, (t - 3.6) / 0.8); s.dot = 8;
+        if (idx === 3) { s.bad = Math.sin(Math.PI * (ph - 3)) ** 2; s.badJoints = [12, 8, 14]; }
+        if (t >= 16) { s.bad = 1; s.badJoints = [0, 8, 7]; } // the amber gauge carries the trunk; only the head marks stay coral
+        if (t >= 25 && t < 27.6) s.badJoints = Math.floor((t - 25) / 0.65) % 2 ? [12, 8, 7, 11] : [12, 11, 24, 23, 0];
+        if (t >= 16.4) { s.angle = Math.min(1, (t - 16.4) / 1.8); s.angleLabel = "14°"; s.angleScale = 1.5; }
+      }
+      s.after = () => {
+        const rep = document.getElementById("s6b-rep"), rc = document.getElementById("s6b-reach");
+        if (rep) rep.textContent = String(Math.min(10, idx + 1));
+        if (rc) rc.textContent = fmt(REACH[Math.min(9, idx)]);
+      };
+      return s;
+    });
+  </script>
+</template>

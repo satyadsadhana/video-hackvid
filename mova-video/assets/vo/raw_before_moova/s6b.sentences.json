@@ -1,0 +1,56 @@
+[
+ {
+  "file": "s6b_1.mp3",
+  "text": "Sekarang, kita masuk ke kameranya.",
+  "speech_start": 0.0,
+  "speech_end": 1.86
+ },
+ {
+  "file": "s6b_2.mp3",
+  "text": "MediaPipe menandai tiga puluh tiga titik tubuh, lalu rumus geometri menghitung sudut, jangkauan, dan repetisi.",
+  "speech_start": 0.0,
+  "speech_end": 6.528
+ },
+ {
+  "file": "s6b_3.mp3",
+  "text": "Di repetisi ketujuh, jangkauannya nol koma delapan enam panjang lengan, tapi badannya condong empat belas derajat, melewati ambang sepuluh derajat.",
+  "speech_start": 0.0,
+  "speech_end": 8.156
+ },
+ {
+  "file": "s6b_4.mp3",
+  "text": "Pada latihan ini, badan condong dan bahu terangkat sering tertukar, jadi tim melatih dua pengklasifikasi Random Forest.",
+  "speech_start": 0.0,
+  "speech_end": 7.056
+ },
+ {
+  "file": "s6b_5.mp3",
+  "text": "Model dipakai hanya kalau skor F1-nya mengalahkan aturan, dan suara koreksi baru keluar kalau presisinya minimal nol koma delapan.",
+  "speech_start": 0.0,
+  "speech_end": 7.331
+ },
+ {
+  "file": "s6b_6.mp3",
+  "text": "Kalau ragu, MOVA memilih diam dan hanya menandai repetisi itu.",
+  "speech_start": 0.0,
+  "speech_end": 3.772
+ },
+ {
+  "file": "s6b_7.mp3",
+  "text": "Semua ini terjadi di smartphone, dan videonya tidak pernah keluar.",
+  "speech_start": 0.0,
+  "speech_end": 3.422
+ },
+ {
+  "file": "s6b_8.mp3",
+  "text": "Yang dikirim hanya angka dan titik tubuh dari repetisi yang perlu ditinjau.",
+  "speech_start": 0.0,
+  "speech_end": 4.681
+ },
+ {
+  "file": "s6b_9.mp3",
+  "text": "Di server, GPT-6 Luna merangkumnya untuk Andi tanpa membuat diagnosis dan tanpa mengubah program.",
+  "speech_start": 0.0,
+  "speech_end": 5.265
+ }
+]

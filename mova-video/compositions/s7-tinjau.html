@@ -1,0 +1,175 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground); overflow: hidden; }
+    #s7-stage { position: absolute; inset: 0; }
+    #s7-br { left: 110px; top: 150px; transform-origin: 0 0; }
+    #s7-cap { position: absolute; right: 110px; top: 68px; text-align: right; font: 600 31px var(--font-display); }
+    #s7-cap span { position: absolute; right: 0; top: 0; white-space: nowrap; opacity: 0; }
+    #s7-rp { position: absolute; left: 323px; top: 288px; width: 655px; height: 444px; border-radius: 16px; }
+    #s7-land { position: absolute; left: 307px; top: 237px; width: 746px; height: 197px; background: #fff; border-radius: 14px; box-shadow: 0 18px 40px rgba(20,48,42,.16); padding: 14px 18px; border: 3px solid #cdd9d3; }
+    #s7-land small { font: 800 13px var(--font-body); color: var(--ink-2); letter-spacing: .05em; }
+    #s7-land p { margin-top: 6px; font: 400 16px var(--font-body); line-height: 1.35; }
+    #s7-ans { position: absolute; left: 460px; top: 380px; width: 1000px; background: #fff; border-radius: 30px; padding: 40px 50px; text-align: center; box-shadow: 0 30px 80px rgba(20,48,42,.25); }
+    #s7-ans p { font: 600 46px var(--font-display); color: var(--ink-2); }
+    #s7-ans b { display: block; margin-top: 14px; font: 600 96px var(--font-display); color: var(--ink); line-height: 1.05; }
+    #s7-loop { position: absolute; left: 110px; top: 116px; font: 700 28px var(--font-body); color: var(--teal-d); display: flex; align-items: center; gap: 8px; }
+    /* hidden at frame 0 */ #s7-D4, #s7-D5, #s7-D6, #s7-land, #s7-rp, #s7-ans, #s7-loop { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s7" data-width="1920" data-height="1080">
+    <div id="s7-stage" class="clip" data-hold data-start="0" data-duration="37" data-track-index="0">
+      <div class="track" id="s7-track"><span>1 · Undang</span><span>2 · Hubungkan</span><span id="s7-t3">3 · Beri program</span><span>4 · Berlatih</span><span id="s7-t5" class="on">5 · Tinjau</span></div>
+      <div id="s7-loop">↺ kembali ke langkah 3</div>
+      <div id="s7-cap"><span id="s7-c1">Daftar pasien apa adanya, termasuk keluhan</span><span id="s7-c2">Kartu pasien: ringkasan, angka, grafik</span><span id="s7-c3">Detail sesi: repetisi ke-7 yang tadi</span><span id="s7-c4">Andi yang memutuskan</span></div>
+      <div class="browser" id="s7-br">
+        <div class="bar" data-layout-ignore><i></i><i></i><i></i><b>dashboard.mova · Pak Budi Santoso</b></div>
+        <div class="vp">
+          <div class="scr" id="s7-bs">
+            <img id="s7-D2" src="assets/wireframe/D2.png" alt="D2" />
+            <img id="s7-D4" src="assets/wireframe/D4.png" alt="D4" />
+            <img id="s7-D5" src="assets/wireframe/D5.png" alt="D5" />
+            <img id="s7-D6" src="assets/wireframe/D6.png" alt="D6" />
+            <div class="ring" id="s7-rb" style="left:304px;top:434px;width:1158px;height:72px"></div>
+            <div id="s7-land"><small>RINGKASAN 7 HARI · GPT-6 LUNA</small><p>Pak Budi berlatih 5 dari 7 hari dengan 142 repetisi. Gerakan kurang tepat tercatat 6 kali (4 bahu terangkat, 2 badan condong)…</p></div>
+            <canvas id="s7-rp" width="1310" height="888"></canvas>
+            <div class="ring" id="s7-r7" style="left:1008px;top:582px;width:456px;height:52px;border-color:#F2A20F;box-shadow:0 0 0 6px rgba(255,186,56,.25)"></div>
+            <div class="ring" id="s7-r4" style="left:1008px;top:450px;width:456px;height:52px"></div>
+            <div class="ring" id="s7-r9" style="left:1008px;top:678px;width:456px;height:56px;border-color:#9aa39e;box-shadow:none"></div>
+          </div>
+          <div class="code s7-bc" style="right:16px;bottom:16px" id="s7-bc-D2">D2</div>
+          <div class="code s7-bc" style="right:16px;bottom:16px;opacity:0" id="s7-bc-D4">D4</div>
+          <div class="code s7-bc" style="right:16px;bottom:16px;opacity:0" id="s7-bc-D5">D5</div>
+          <div class="code s7-bc" style="right:16px;bottom:16px;opacity:0" id="s7-bc-D6">D6</div>
+        </div>
+      </div>
+      <div id="s7-ans"><p>Jadi, siapa yang tahu?</p><b>MOVA, dan Andi.</b></div>
+      <div class="cursor" id="s7-cur"><svg class="cur-ptr" viewBox="0 0 44 54"><path d="M4 4 L4 44 L15 34 L23 50 L31 46 L23 31 L38 31 Z" fill="#14302A" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></div>
+      <div id="s7-chap" class="chap" style="top:20px">Walkthrough</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      MOVA.three(tl, "s7", 37);
+      const K = 0.88, BS = 1500 / 2560;
+      const OX = 190; // browser centred: it is alone on screen for the whole scene
+      const B = (px, py) => [110 + OX + K * px * BS, 150 + K * (42 + py * BS)];
+      const dev = { s: BS, w: 1500, h: 938 };
+      const cur = "#s7-cur";
+      const code = (n, at) => { tl.set(".s7-bc", { opacity: 0 }, at); tl.set(`#s7-bc-${n}`, { opacity: 1 }, at); };
+      const cap = (n, a, b) => { tl.fromTo(`#s7-c${n}`, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, a); tl.to(`#s7-c${n}`, { opacity: 0, duration: 0.2 }, b); };
+      tl.set("#s7-D4, #s7-D5, #s7-D6, #s7-land, #s7-rp, #s7-ans, #s7-loop", { opacity: 0 }, 0);
+      tl.set(cur, { x: 1100, y: 1150 }, 0);
+      tl.set("#s7-br", { x: OX }, 0);
+      MOVA.chapter(tl, "#s7-chap", 0.1);
+      tl.fromTo("#s7-track", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.1);
+      tl.fromTo("#s7-br", { opacity: 0, y: 50, scale: 0.86 }, { opacity: 1, y: 0, scale: K, duration: 0.8, ease: "expo.out" }, 0.2);
+      // D2: the list as it is
+      cap(1, 0.6, 6.4);
+      MOVA.ring(tl, "#s7-rb", 1.2, 1.8);
+      MOVA.focus(tl, "#s7-bs", dev, 1786, 802, 1.8, 3.0, 0.8);
+      MOVA.focus(tl, "#s7-bs", dev, 1500, 1160, 1.5, 4.6, 0.7);
+      MOVA.unfocus(tl, "#s7-bs", 5.8, 0.6);
+      let [x, y] = B(1000, 802);
+      MOVA.cursorTo(tl, cur, x, y, 6.0, 0.8);
+      MOVA.click(tl, cur, 6.9);
+      MOVA.swap(tl, "#s7-D2", "#s7-D4", 7.05); code("D4", 7.05);
+      // D4: the summary from scene 6B lands in its box
+      cap(2, 7.3, 14.0);
+      tl.fromTo("#s7-land", { opacity: 1, x: 1100, rotate: 4 }, { opacity: 1, x: 0, rotate: 0, duration: 0.8, ease: "expo.out" }, 7.5);
+      tl.to("#s7-land", { opacity: 0, duration: 0.4 }, 8.7);
+      MOVA.cursorTo(tl, cur, 1100, 1150, 7.4, 0.8);
+      MOVA.focus(tl, "#s7-bs", dev, 1100, 600, 1.9, 9.0, 0.8);
+      MOVA.focus(tl, "#s7-bs", dev, 1100, 870, 1.5, 11.0, 0.8);
+      MOVA.focus(tl, "#s7-bs", dev, 1100, 1260, 1.4, 12.4, 0.8);
+      MOVA.unfocus(tl, "#s7-bs", 13.6, 0.6);
+      [x, y] = B(2160, 1162);
+      MOVA.cursorTo(tl, cur, x, y, 13.7, 0.8);
+      MOVA.click(tl, cur, 14.6);
+      MOVA.swap(tl, "#s7-D4", "#s7-D5", 14.75); code("D5", 14.75);
+      tl.set("#s7-rp", { opacity: 1 }, 14.8);
+      // D5: the replay of rep 7
+      cap(3, 15.0, 26.0);
+      MOVA.cursorTo(tl, cur, 1150, 1150, 15.0, 0.8);
+      MOVA.focus(tl, "#s7-bs", dev, 1420, 905, 1.2, 15.3, 0.9); // whole replay + whole table, nothing cropped
+      MOVA.ring(tl, "#s7-r7", 21.4, 4.2);
+      MOVA.ring(tl, "#s7-r4", 22.8, 2.8);
+      MOVA.ring(tl, "#s7-r9", 24.0, 1.6);
+      MOVA.unfocus(tl, "#s7-bs", 25.9, 0.6);
+      // the answer
+      tl.fromTo("#s7-ans", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, 26.3);
+      tl.to("#s7-ans", { opacity: 0, scale: 0.96, duration: 0.3, ease: "power3.in" }, 30.0);
+      // Andi decides: back to D4, "Ubah program" -> D6, loop to step 3
+      tl.set("#s7-rp", { opacity: 0 }, 29.9);
+      MOVA.swap(tl, "#s7-D5", "#s7-D4", 29.9); code("D4", 29.9);
+      [x, y] = B(2336, 192);
+      MOVA.cursorTo(tl, cur, x, y, 30.2, 0.8);
+      MOVA.click(tl, cur, 31.1);
+      MOVA.swap(tl, "#s7-D4", "#s7-D6", 31.25); code("D6", 31.25);
+      cap(4, 31.4, 36.6);
+      tl.set("#s7-t5", { attr: { class: "" } }, 31.6);
+      tl.set("#s7-t3", { attr: { class: "on" } }, 31.6);
+      tl.fromTo("#s7-loop", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 31.7);
+      tl.to("#s7-stage", { opacity: 0, duration: 0.3 }, 36.7);
+      // slow creeps and floats while each screen is explained
+      MOVA.breathe(tl, "#s7-rb", 1.6, 3.0, { amt: 0.02, period: 0.7 });
+      MOVA.focus(tl, "#s7-bs", dev, 1420, 905, 1.3, 16.3, 4.9);
+      MOVA.bob(tl, "#s7-ans", 26.9, 30.0, { amp: 6, rot: 0.6, period: 1.5 });
+      MOVA.breathe(tl, "#s7-ans b", 27.0, 29.9, { amt: 0.04, period: 0.75 });
+      MOVA.focus(tl, "#s7-bs", dev, 1280, 760, 1.16, 31.6, 5.0);
+      MOVA.breathe(tl, "#s7-loop", 32.2, 36.6, { amt: 0.05, period: 0.8 });
+      MOVA.bob(tl, "#s7-cur", 31.4, 36.6, { amp: 4, rot: 4, period: 1.3 });
+      MOVA.alive(tl, "#s7-stage", 37); // slow camera drift + ambient orbs: no frame sits still
+      window.__timelines["s7"] = tl;
+    })();
+  </script>
+  <script type="module">
+    import { pose, landmarks, drawSkeleton, drawAngle, smooth } from "./assets/mova3d.js";
+    const cv = document.getElementById("s7-rp");
+    const g = cv.getContext("2d");
+    const W = 1310, H = 888;
+    const pr = (v) => [400 + v.z * 520, 800 - v.y * 520];
+    function line(a, b, w, c) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); }
+    function chip(text, x, y, fs, bg, fg) {
+      g.font = `700 ${fs}px Nunito, sans-serif`;
+      const tw = g.measureText(text).width;
+      g.fillStyle = bg; g.beginPath(); g.roundRect(x, y, tw + fs * 1.4, fs * 1.9, fs * 0.6); g.fill();
+      g.fillStyle = fg; g.fillText(text, x + fs * 0.7, y + fs * 1.3);
+    }
+    function draw(t) {
+      g.clearRect(0, 0, W, H);
+      g.fillStyle = "#262727"; g.beginPath(); g.roundRect(0, 0, W, H, 30); g.fill();
+      g.lineCap = "round";
+      // chair and table (grey), as in the wireframe
+      const gr = "#5a5d5c";
+      line(pr({ z: -0.26, y: 0.47 }), pr({ z: 0.22, y: 0.47 }), 18, gr);
+      line(pr({ z: -0.25, y: 0.47 }), pr({ z: -0.25, y: 0.95 }), 12, gr);
+      line(pr({ z: -0.22, y: 0.45 }), pr({ z: -0.22, y: 0.0 }), 10, gr);
+      line(pr({ z: 0.2, y: 0.45 }), pr({ z: 0.2, y: 0.0 }), 10, gr);
+      line(pr({ z: 0.28, y: 0.76 }), pr({ z: 1.0, y: 0.76 }), 20, gr);
+      line(pr({ z: 0.95, y: 0.74 }), pr({ z: 0.95, y: 0.0 }), 10, gr);
+      // rep 7: reach slowly, then freeze at the peak
+      const ph = t < 15.4 ? 6.0 : t < 20 ? 6.0 + 0.5 * smooth((t - 15.4) / 4.6) : 6.5;
+      const p = pose("forward", ph, { lean: 14 });
+      const pts = landmarks(p).map(pr);
+      const bad = t >= 20 ? 1 : 0;
+      // head as one ring on a neck, like the D5 wireframe, instead of loose face points
+      const hc = [(pts[7][0] + pts[8][0]) / 2 + 6, (pts[7][1] + pts[8][1]) / 2 - 4];
+      const sm = [(pts[11][0] + pts[12][0]) / 2, (pts[11][1] + pts[12][1]) / 2];
+      for (let i = 0; i <= 10; i++) pts[i] = sm;
+      const HR = 46, nd = Math.hypot(hc[0] - sm[0], hc[1] - sm[1]);
+      const nk = [sm[0] + (hc[0] - sm[0]) * (1 - HR / nd), sm[1] + (hc[1] - sm[1]) * (1 - HR / nd)];
+      line(sm, nk, 6, bad ? "#F26443" : "rgba(220,222,221,0.95)");
+      g.strokeStyle = bad ? "#F26443" : "rgba(220,222,221,0.95)"; g.lineWidth = 7;
+      g.beginPath(); g.arc(hc[0], hc[1], HR, 0, Math.PI * 2); g.stroke();
+      drawSkeleton(g, pts, { dot: 11, line: "rgba(220,222,221,0.95)", fill: "#fff", stroke: "#262727", bad, badJoints: [12, 11, 24, 23] });
+      if (t >= 20) drawAngle(g, pr(p.hipC), pr({ z: p.hipC.z, y: p.hipC.y + 0.55 }), pr(p.shC), Math.min(1, (t - 20) / 1.8), "14°", 1.7);
+      chip("Set 3, repetisi 7 · badan condong", 30, 28, 30, "#101111", "#fff");
+      g.font = "600 24px Nunito, sans-serif"; g.fillStyle = "#b9bdbb";
+      g.fillText("titik tubuh saja · video tidak disimpan", W - 470, H - 28);
+    }
+    window.__movaR = window.__movaR || {};
+    window.__movaR["s7"] = draw;
+    draw(window.__movaT?.["s7"] ?? 0);
+    window.__movaDone?.["s7"]?.();
+  </script>
+</template>

@@ -1,0 +1,132 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground); overflow: hidden; }
+    #s10-stage { position: absolute; inset: 0; }
+    #s10-gl, #s10-ov { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #s10-rep { position: absolute; left: 110px; top: 250px; font: 600 92px var(--font-display); text-shadow: 0 0 18px rgba(248,244,234,.95), 0 0 42px rgba(248,244,234,.75); }
+    #s10-rep small { display: block; margin-top: 12px; font: 600 38px var(--font-body); color: var(--ink); }
+    #s10-paper { position: absolute; inset: 0; background: #ffffff; }
+    #s10-logo { position: absolute; left: 415px; top: 320px; width: 440px; height: 440px; overflow: visible; }
+    #s10-word { position: absolute; left: 905px; top: 400px; font: 600 190px var(--font-display); color: #078e8b; letter-spacing: 0.01em; line-height: 1; }
+    #s10-tag { position: absolute; left: 913px; top: 612px; font: 600 50px var(--font-display); color: var(--ink); white-space: nowrap; }
+    #s10-l-orbit { clip-path: inset(0 100% 0 0); }
+    /* hidden at frame 0 */ #s10-paper, #s10-logo, #s10-word, #s10-tag { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1920" data-height="1080">
+    <div id="s10-stage" class="clip" data-start="0" data-duration="14" data-track-index="0">
+      <canvas id="s10-gl" width="1920" height="1080"></canvas>
+      <div id="s10-rep"><span class="w">Repetisi</span> <span class="w">ke-8</span><small>badan tegak, tanpa catatan</small></div>
+      <div id="s10-paper"></div>
+      <svg id="s10-logo" viewBox="122 200 1024 1024" role="img" aria-label="Logo MOVA">
+        <defs>
+          <linearGradient id="s10-gh" x1="0%" y1="0%" x2="0%" y2="100%" gradientUnits="objectBoundingBox"><stop stop-color="#0DBDB0"/><stop offset="1" stop-color="#078B89"/></linearGradient>
+          <linearGradient id="s10-gb" x1="0" y1="528" x2="0" y2="1062" gradientUnits="userSpaceOnUse"><stop stop-color="#078E8B"/><stop offset=".46" stop-color="#0AAFA0"/><stop offset="1" stop-color="#60CF69"/></linearGradient>
+          <linearGradient id="s10-go" x1="231" y1="0" x2="1036" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#FFBA38"/><stop offset=".5" stop-color="#FF9638"/><stop offset="1" stop-color="#F85A42"/></linearGradient>
+        </defs>
+        <g id="s10-l-heads" fill="url(#s10-gh)"><circle id="s10-h1" cx="392" cy="436" r="74"/><circle id="s10-h2" cx="844" cy="436" r="74"/></g>
+        <g id="s10-l-fig" fill="url(#s10-gb)">
+          <path d="M378 528 C333 533 299 579 294 630 L293 892 C325 917 367 929 420 929 L420 694 L582 813 C595 823 606 832 616 834 C627 836 633 826 626 818 L613 806 C610 801 615 796 620 800 L638 820 C646 827 656 816 649 807 L635 792 C631 787 637 781 642 786 L656 802 C664 811 676 803 671 792 C658 776 645 761 629 751 C619 747 609 767 600 774 C586 782 571 774 569 760 Q568 748 578 738 L600 719 L455 556 C435 534 408 524 378 528 Z"/>
+          <path d="M839 530 C880 526 915 548 933 591 C942 611 945 636 945 659 L946 745 C913 782 867 814 815 839 L815 697 L684 790 C669 773 649 750 635 742 C619 732 607 754 596 765 C585 774 576 761 585 749 L604 731 C618 718 630 717 643 725 Q660 735 675 748 L678 747 L654 717 L781 563 C797 544 818 532 839 530 Z"/>
+          <path d="M292 953 C328 963 373 968 423 968 L423 991 C423 1029 395 1062 357 1062 C319 1062 291 1031 291 991 Z"/>
+          <path d="M948 831 C907 856 862 879 815 896 L814 991 C814 1030 842 1062 882 1062 C921 1062 950 1030 950 991 Z"/>
+        </g>
+        <g id="s10-l-track" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+          <path id="s10-tr1" d="M404 589 Q454 652 515 690 L578 739"/>
+          <path id="s10-tr2" d="M840 589 Q795 650 738 691 L676 745 Q673 749 668 744 L651 728"/>
+        </g>
+        <g id="s10-l-lm" fill="#F26443" stroke="#FFFFFF" stroke-width="11">
+          <circle cx="404" cy="589" r="21"/><circle cx="515" cy="690" r="21"/><circle cx="840" cy="589" r="21"/><circle cx="738" cy="691" r="21"/>
+        </g>
+        <path id="s10-l-orbit" fill="url(#s10-go)" d="M949 617 C986 618 1024 635 1034 672 C1047 725 996 780 955 811 C891 858 819 888 715 917 C616 944 538 954 471 956 C376 960 319 955 279 937 C249 923 231 904 231 879 C230 850 258 815 290 793 L289 804 C270 827 259 849 264 871 C272 904 314 925 341 931 C403 947 492 942 560 929 C679 908 769 875 844 839 C915 799 964 747 987 711 C1015 663 991 633 950 620 Z"/>
+      </svg>
+      <canvas id="s10-ov" width="1920" height="1080"></canvas>
+      <div id="s10-word">MOVA</div>
+      <div id="s10-tag"><span class="w">Because</span> <span class="w">moving</span> <span class="w">shapes</span> <span class="w">your</span> <span class="w">life.</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      MOVA.three(tl, "s10", 14);
+      tl.set("#s10-paper, #s10-logo, #s10-word, #s10-tag", { opacity: 0 }, 0);
+      MOVA.words(tl, "#s10-rep", 2.6, 0.12); // after the companion has left the frame
+      tl.fromTo("#s10-rep small", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.1);
+      tl.to("#s10-rep", { opacity: 0, filter: "blur(8px)", duration: 0.25 }, 4.4);
+      // the room fades to paper while the landmark dots fly (drawn on #s10-ov by the module)
+      tl.to("#s10-paper", { opacity: 1, duration: 0.6, ease: "power2.inOut" }, 4.8);
+      tl.set("#s10-logo", { opacity: 1 }, 5.4);
+      tl.fromTo("#s10-l-heads circle", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.5, ease: "back.out(1.7)", stagger: 0.1 }, 5.5);
+      tl.fromTo("#s10-l-fig", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 5.8);
+      ["#s10-tr1", "#s10-tr2"].forEach((id) => {
+        const L = document.querySelector(id).getTotalLength();
+        tl.fromTo(id, { strokeDasharray: L + " " + L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, 6.5);
+      });
+      tl.fromTo("#s10-l-lm circle", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.05 }, 6.75);
+      tl.fromTo("#s10-l-orbit", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power2.inOut" }, 7.2);
+      tl.fromTo("#s10-word", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, 8.0);
+      tl.set("#s10-tag", { opacity: 1 }, 10.7);
+      MOVA.words(tl, "#s10-tag", 10.7, 0.11); // as the narration speaks the slogan
+      // the end card keeps moving: heads breathe in turn, a glint runs along each arm, the landmarks pulse
+      document.querySelectorAll("#s10-l-heads circle").forEach((c, i) => {
+        tl.fromTo(c, { attr: { cy: 436 } }, { attr: { cy: 422 }, duration: 0.9, ease: "sine.inOut", repeat: 4, yoyo: true }, 8.0 + i * 0.45);
+      });
+      MOVA.flow(tl, "#s10-tr1", 7.4, 13.9, { count: 1, period: 1.6, r: 15, sw: 6 });
+      MOVA.flow(tl, "#s10-tr2", 8.2, 13.9, { count: 1, period: 1.6, r: 15, sw: 6 });
+      document.querySelectorAll("#s10-l-lm circle").forEach((c, i) => {
+        tl.fromTo(c, { attr: { r: 21 } }, { attr: { r: 27 }, duration: 0.5, ease: "sine.inOut", repeat: 9, yoyo: true }, 7.4 + i * 0.25);
+      });
+      tl.fromTo("#s10-go", { attr: { x1: 231, x2: 1036 } }, { attr: { x1: -300, x2: 505 }, duration: 2.6, ease: "sine.inOut", repeat: 1, yoyo: true }, 8.4); // the orbit's colour drifts
+      MOVA.alive(tl, "#s10-stage", 14, { orbs: false, push: 0.04, sway: 0, origin: "50% 50%" }); // the end card keeps breathing
+      window.__timelines["s10"] = tl;
+    })();
+  </script>
+  <script type="module">
+    import { mountScene, smooth, drawAngle } from "./assets/mova3d.js";
+    // logo landmark positions on screen: logo box (415,320) 440 px, viewBox origin (122,200), 1024 wide
+    const k = 440 / 1024;
+    const L = (x, y) => [415 + (x - 122) * k, 320 + (y - 200) * k];
+    const target = { 12: L(404, 589), 14: L(515, 690), 11: L(840, 589), 13: L(738, 691) };
+    let freeze = null;
+    mountScene("s10", document.getElementById("s10-gl"), null, {}, (t) => {
+      const ph = Math.min(t, 4.3) / 3 + 7.0; // rep 8 (index 7), upright
+      return {
+        ex: "forward", ph, lean: 1, cam: "hero", cam2: "hero2", camMix: smooth(Math.min(t, 4.3) / 4.3), companion: true,
+        after(out) {
+          const ov = document.getElementById("s10-ov");
+          const g = ov.getContext("2d");
+          g.clearRect(0, 0, 1920, 1080);
+          // capture the projected shoulders/elbows at the freeze moment (pure function of t <= 4.3)
+          const pts = {};
+          for (const i of [11, 12, 13, 14]) pts[i] = out.project([out.pose.shL, out.pose.shR, out.pose.elL, out.pose.elR][i - 11]);
+          // the same gauge as rep 7, now teal: the trunk is upright (echo of the opening)
+          if (t >= 1.8 && t < 4.9) {
+            const p = out.pose, up = p.hipC.clone(); up.y += 0.55;
+            g.globalAlpha = t < 4.4 ? 1 : Math.max(0, 1 - (t - 4.4) / 0.4);
+            drawAngle(g, out.project(p.hipC), out.project(up), out.project(p.shC), Math.min(1, (t - 1.8) / 1.6), `${Math.max(1, Math.round(p.leanDeg))}°`, 1.5, "teal");
+            g.globalAlpha = 1;
+          }
+          // 1 · the four tracking points appear on his shoulders and elbows, joined by thin lines
+          if (t < 3.3) return;
+          const fly = smooth((t - 4.6) / 1.6);
+          const fade = t < 6.8 ? 1 : Math.max(0, 1 - (t - 6.8) / 0.3);
+          const at = (i) => { const a = pts[i], b = target[i]; return [a[0] + (b[0] - a[0]) * fly, a[1] + (b[1] - a[1]) * fly - Math.sin(Math.PI * fly) * 120]; };
+          const back = (x) => { const u = Math.min(1, Math.max(0, x)) - 1; return 1 + 2.7 * u * u * u + 1.7 * u * u; };
+          const lines = Math.max(0, Math.min(1, (t - 3.7) / 0.4)) * (1 - fly);
+          if (lines > 0) {
+            g.globalAlpha = lines * fade; g.strokeStyle = "rgba(255,255,255,0.95)"; g.lineWidth = 4; g.lineCap = "round";
+            for (const [m, n] of [[12, 14], [11, 13], [11, 12]]) { const A = at(m), B = at(n); g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.stroke(); }
+          }
+          [12, 11, 14, 13].forEach((i, j) => {
+            const pop = back((t - 3.3 - 0.12 * j) / 0.35);
+            if (pop <= 0) return;
+            const [x, y] = at(i), r = (9 + 2 * fly) * pop;
+            g.globalAlpha = fade;
+            g.fillStyle = "#F26443"; g.strokeStyle = "#fff"; g.lineWidth = 5;
+            g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.stroke();
+          });
+          g.globalAlpha = 1;
+        },
+      };
+    });
+  </script>
+</template>

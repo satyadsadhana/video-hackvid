@@ -1,0 +1,112 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: var(--ground); overflow: hidden; }
+    #s6a-stage { position: absolute; inset: 0; }
+    #s6a-ph { position: absolute; left: 1250px; top: 78px; width: 450px; height: 924px; }
+    #s6a-ph .phone { left: 0; top: 0; }
+    .s6a-cap { position: absolute; left: 110px; top: 330px; width: 900px; opacity: 0; z-index: 5; }
+    .s6a-cap .hl { display: inline-block; line-height: 1; padding: 2px 10px 6px; border-radius: 12px; color: var(--ink); background: linear-gradient(#FFBA38, #FFBA38) no-repeat 0 0 / 0% 100%; }
+    #s6a-track { z-index: 5; }
+    /* spotlight + ring on one part of the screen, as in s5: no crop of the phone */
+    .s6a-spot { position: absolute; border-radius: 16px; box-shadow: 0 0 0 4000px rgba(20,48,42,.5); z-index: 4; opacity: 0; }
+    .s6a-ring { position: absolute; border: 5px solid #0AAFA0; border-radius: 20px; z-index: 4; opacity: 0; }
+    .s6a-cap b { display: block; font: 600 64px var(--font-display); line-height: 1.1; }
+    .s6a-cap span { display: block; margin-top: 18px; font: 600 36px var(--font-body); color: var(--ink-2); line-height: 1.3; }
+    #s6a-e6 { position: absolute; left: 790px; top: 190px; width: 340px; height: 717px; border-radius: 30px; overflow: hidden; box-shadow: 0 20px 50px rgba(20,48,42,.25); border: 8px solid #1b1f1e; }
+    #s6a-e6 img { width: 100%; height: 100%; display: block; }
+    #s6a-green { position: absolute; left: 19px; top: 109px; width: 388px; height: 353px; border: 6px solid #9aa39e; border-radius: 28px; } /* wraps the whole camera preview */
+    /* hidden at frame 0 */ #s6a-E2, #s6a-E3, #s6a-E4, #s6a-e6, #s6a-green { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s6a" data-width="1920" data-height="1080">
+    <div id="s6a-stage" class="clip" data-hold data-start="0" data-duration="25" data-track-index="0">
+      <div class="track" id="s6a-track"><span>1 · Undang</span><span>2 · Hubungkan</span><span>3 · Beri program</span><span class="on">4 · Berlatih</span><span>5 · Tinjau</span></div>
+      <div class="s6a-cap" id="s6a-c1"><b>Di rumah, Pak Budi menekan Mulai Latihan</b><span>Program dari Andi sudah muncul di Beranda</span></div>
+      <div class="s6a-cap" id="s6a-c2"><b>Cek keamanan dulu</b><span>Nyeri dada, pusing, sesak, lemah mendadak?</span></div>
+      <div class="s6a-cap" id="s6a-c3" style="width:600px"><b>Ada keluhan? Latihan dihentikan</b><span>dan fisioterapis diberi tahu</span></div>
+      <div class="s6a-cap" id="s6a-c4"><b>Panduan suara sampai seluruh tubuh terlihat</b><span>sisi kanan menghadap kamera</span></div>
+      <div class="s6a-cap" id="s6a-c5"><b>Isyarat suara pendek</b><span><span class="hl" style="display:inline-block;margin:0;color:var(--ink)">3–6 kata</span>, paling banyak sekali per repetisi · tampil juga sebagai teks</span></div>
+      <div id="s6a-e6"><img src="assets/wireframe/E6.png" alt="E6" /></div>
+      <div id="s6a-ph"><div class="phone">
+        <div class="vp">
+          <div class="scr" id="s6a-ps">
+            <img id="s6a-A6" src="assets/wireframe/A6.png" alt="A6" />
+            <img id="s6a-E2" src="assets/wireframe/E2.png" alt="E2" />
+            <img id="s6a-E3" src="assets/wireframe/E3.png" alt="E3" />
+            <img id="s6a-E4" src="assets/wireframe/E4.png" alt="E4" />
+            <div class="ring" id="s6a-r1" style="left:36px;top:255px;width:181px;height:62px"></div>
+            <div class="ring" id="s6a-r2" style="left:36px;top:403px;width:181px;height:62px"></div>
+            <div class="ring" id="s6a-r3" style="left:36px;top:557px;width:181px;height:62px"></div>
+            <div id="s6a-green"></div>
+          </div>
+          <!-- dims only the phone screen (vp clips it), so the caption on the left stays clean -->
+          <div class="s6a-spot" id="s6a-sp1" style="left:286px;top:98px;width:128px;height:128px"></div>
+          <div class="s6a-spot" id="s6a-sp2" style="left:10px;top:608px;width:406px;height:166px"></div>
+          <div class="code s6a-pc" style="left:180px;top:14px" id="s6a-pc-A6">A6</div>
+          <div class="code s6a-pc" style="left:180px;top:14px;opacity:0" id="s6a-pc-E2">E2</div>
+          <div class="code s6a-pc" style="left:180px;top:14px;opacity:0" id="s6a-pc-E3">E3</div>
+          <div class="code s6a-pc" style="left:180px;top:14px;opacity:0" id="s6a-pc-E4">E4</div>
+        </div>
+      </div></div>
+      <div class="s6a-ring" id="s6a-rg1" style="left:1540px;top:180px;width:144px;height:144px"></div>
+      <div class="s6a-ring" id="s6a-rg2" style="left:1264px;top:690px;width:422px;height:182px"></div>
+      <div class="cursor" id="s6a-cur"><svg class="cur-ptr" viewBox="0 0 44 54"><path d="M4 4 L4 44 L15 34 L23 50 L31 46 L23 31 L38 31 Z" fill="#14302A" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const PS = 426 / 720;
+      const P = (px, py) => [1250 + 12 + px * PS, 78 + 12 + py * PS];
+      const dev = { s: PS, w: 426, h: 900 };
+      const cur = "#s6a-cur";
+      const code = (name, at) => { tl.set(".s6a-pc", { opacity: 0 }, at); tl.set(`#s6a-pc-${name}`, { opacity: 1 }, at); };
+      const cap = (n, a, b) => { tl.fromTo(`#s6a-c${n}`, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" }, a); tl.to(`#s6a-c${n}`, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, b); };
+      tl.set("#s6a-E2, #s6a-E3, #s6a-E4, #s6a-e6, #s6a-green", { opacity: 0 }, 0);
+      tl.set(cur, { x: 1000, y: 1150 }, 0);
+      tl.fromTo("#s6a-ph", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0.1);
+      tl.fromTo("#s6a-track", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.1);
+      cap(1, 0.4, 2.6);
+      // A6 -> E2
+      let [x, y] = P(360, 652);
+      MOVA.cursorTo(tl, cur, x, y, 1.0, 0.9);
+      MOVA.click(tl, cur, 2.0);
+      MOVA.swap(tl, "#s6a-A6", "#s6a-E2", 2.15); code("E2", 2.15);
+      cap(2, 2.8, 5.0);
+      MOVA.ring(tl, "#s6a-r1", 3.0, 0.9); MOVA.ring(tl, "#s6a-r2", 3.4, 0.9); MOVA.ring(tl, "#s6a-r3", 3.8, 0.9);
+      // E6 as a side card
+      cap(3, 5.2, 8.4);
+      tl.fromTo("#s6a-e6", { opacity: 0, x: 40, scale: 0.92 }, { opacity: 1, x: 0, scale: 1, duration: 0.55, ease: "expo.out" }, 5.3);
+      tl.to("#s6a-e6", { opacity: 0, x: 40, duration: 0.3, ease: "power3.in" }, 8.2);
+      // E2 -> E3
+      [x, y] = P(360, 1420);
+      MOVA.cursorTo(tl, cur, x, y, 7.9, 0.7);
+      MOVA.click(tl, cur, 8.7);
+      MOVA.swap(tl, "#s6a-E2", "#s6a-E3", 8.85); code("E3", 8.85);
+      cap(4, 9.1, 12.4);
+      tl.set("#s6a-green", { opacity: 1 }, 9.2);
+      tl.fromTo("#s6a-green", { borderColor: "#9aa39e" }, { borderColor: "#60CF69", duration: 0.6, ease: "power2.out" }, 10.4);
+      tl.to("#s6a-green", { opacity: 0, duration: 0.3 }, 12.5);
+      MOVA.click(tl, cur, 12.3);
+      MOVA.swap(tl, "#s6a-E3", "#s6a-E4", 12.45); code("E4", 12.45);
+      tl.to(cur, { opacity: 0, duration: 0.2 }, 12.8);
+      // E4: counter, then the voice cue
+      cap(5, 13.0, 24.6);
+      tl.to("#s6a-c5 .hl", { backgroundSize: "100% 100%", duration: 0.5, ease: "power3.out" }, 13.5);
+      // the rep counter, then the voice cue, each lit in place
+      const spot = (n, a, b) => {
+        tl.fromTo(`#s6a-sp${n}`, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, a);
+        tl.fromTo(`#s6a-rg${n}`, { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, a + 0.1);
+        tl.to(`#s6a-sp${n}, #s6a-rg${n}`, { opacity: 0, duration: 0.35, ease: "power2.in" }, b);
+      };
+      spot(1, 13.6, 16.3);
+      spot(2, 16.8, 21.8);
+      tl.to("#s6a-stage", { opacity: 0, duration: 0.25 }, 24.7);
+      // the phone floats in the hand; the stage rings ride with it
+      MOVA.bob(tl, ["#s6a-ph", "#s6a-rg1", "#s6a-rg2"], 0.9, 24.6, { amp: 7, rot: 0, period: 2.4, sync: true });
+      MOVA.bob(tl, "#s6a-e6", 5.9, 8.1, { amp: 5, rot: 0.8, period: 1.1 });
+      MOVA.breathe(tl, "#s6a-c5 .hl", 14.0, 24.5, { amt: 0.06, period: 0.9 });
+      MOVA.alive(tl, "#s6a-stage", 25); // slow camera drift + ambient orbs: no frame sits still
+      window.__timelines["s6a"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,93 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--ground);
+      overflow: hidden;
+    }
+    .s2-lt {
+      position: absolute;
+      left: 120px;
+      bottom: 120px;
+      background: var(--paper);
+      border-left: 10px solid var(--teal);
+      border-radius: 6px 18px 18px 6px;
+      padding: 26px 40px 28px 34px;
+      box-shadow: 0 12px 32px rgba(20, 48, 42, 0.14);
+    }
+    .s2-lt b {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 52px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .s2-lt span {
+      display: block;
+      margin-top: 4px;
+      font-size: 32px;
+      color: var(--ink-2);
+    }
+    #s2-title {
+      position: absolute;
+      right: 120px;
+      top: 110px;
+      text-align: right;
+      background: var(--paper);
+      border-radius: 18px;
+      padding: 22px 36px;
+    }
+    #s2-title small {
+      display: block;
+      font-size: 28px;
+      color: var(--ink-2);
+    }
+    #s2-title b {
+      font-family: var(--font-display);
+      font-size: 56px;
+    }
+  </style>
+  <div id="root" data-composition-variables='[
+  {"id":"tim","type":"string","label":"Nama tim","default":"[Nama Tim]"},
+  {"id":"n1","type":"string","label":"Anggota 1","default":"[Nama 1]"},
+  {"id":"n2","type":"string","label":"Anggota 2","default":"[Nama 2]"},
+  {"id":"n3","type":"string","label":"Anggota 3","default":"[Nama 3]"},
+  {"id":"n4","type":"string","label":"Anggota 4","default":"[Nama 4]"}
+]' data-composition-id="s2" data-width="1920" data-height="1080">
+    <!-- REPLACE: swap this slot for the team clip, e.g.
+         <video id="s2-video" class="clip" data-start="0" data-duration="12" src="assets/footage/tim.mp4" muted playsinline style="position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover"></video> -->
+    <div id="s2-slot" class="slot clip" data-start="0" data-duration="12" data-track-index="0">
+      <b>REKAMAN TIM (12 detik)</b>
+      <span>Keempat anggota dalam satu frame, menyapa kamera. Simpan sebagai assets/footage/tim.mp4</span>
+    </div>
+    <div id="s2-title" class="clip" data-start="0.3" data-duration="11.7" data-track-index="1">
+      <small>Hackvidia 11.0</small>
+      <b data-var-text="tim">[Nama Tim]</b>
+    </div>
+    <div id="s2-p1" class="s2-lt clip" data-start="0.8" data-duration="2.7" data-track-index="2">
+      <b data-var-text="n1">[Nama 1]</b><span>Computer vision &amp; machine learning</span>
+    </div>
+    <div id="s2-p2" class="s2-lt clip" data-start="3.5" data-duration="2.7" data-track-index="2">
+      <b data-var-text="n2">[Nama 2]</b><span>Backend, model bahasa &amp; antarmuka</span>
+    </div>
+    <div id="s2-p3" class="s2-lt clip" data-start="6.2" data-duration="2.7" data-track-index="2">
+      <b data-var-text="n3">[Nama 3]</b><span>Data, pengujian &amp; evaluasi</span>
+    </div>
+    <div id="s2-p4" class="s2-lt clip" data-start="8.9" data-duration="3.1" data-track-index="2">
+      <b data-var-text="n4">[Nama 4]</b><span>Data, pengujian &amp; evaluasi</span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s2-title b, #s2-title small", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out", stagger: 0.08 }, 0.35);
+      [["#s2-p1", 0.8, 3.5], ["#s2-p2", 3.5, 6.2], ["#s2-p3", 6.2, 8.9], ["#s2-p4", 8.9, 12]].forEach(([sel, a, b], i) => {
+        tl.fromTo(`${sel} b`, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.55, ease: "expo.out" }, a + 0.02);
+        tl.fromTo(`${sel} span`, { opacity: 0 }, { opacity: 1, duration: 0.3 }, a + 0.18);
+        if (i < 3) tl.to(`${sel} b, ${sel} span`, { opacity: 0, duration: 0.18, ease: "power3.in" }, b - 0.2);
+      });
+      window.__timelines["s2"] = tl;
+    })();
+  </script>
+</template>

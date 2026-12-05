@@ -1,0 +1,82 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--ground);
+      overflow: hidden;
+    }
+    #s1-gl {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .s1-line {
+      position: absolute;
+      left: 120px;
+      top: 330px;
+      width: 820px;
+      font-size: 92px;
+    }
+    #s1-q {
+      font-size: 96px;
+      top: 300px;
+    }
+    #s1-note {
+      position: absolute;
+      left: 120px;
+      bottom: 90px;
+    }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1920" data-height="1080">
+    <canvas id="s1-gl" width="1920" height="1080"></canvas>
+    <h1 id="s1-a" class="s1-line t-display clip" data-start="0" data-duration="4.4" data-track-index="1">
+      <span class="w">Sesi</span> <span class="w">fisioterapi</span> <span class="w">selesai.</span>
+    </h1>
+    <h1 id="s1-b" class="s1-line t-display clip" data-start="4.4" data-duration="4.2" data-track-index="1">
+      <span class="w">Latihan</span> <span class="w">berlanjut</span> <span class="w">di</span> <span class="w">rumah.</span>
+    </h1>
+    <h1 id="s1-q" class="s1-line t-display clip" data-start="8.6" data-duration="6.4" data-track-index="1">
+      <span class="w">Siapa</span> <span class="w">yang</span> <span class="w">memastikan</span> <span class="w">gerakannya</span> <span class="w">benar?</span>
+    </h1>
+    <div id="s1-note" class="t-small clip" data-start="1" data-duration="14" data-track-index="2">
+      Ilustrasi 3D, bukan pasien sungguhan
+    </div>
+  </div>
+  <script>
+    (function () {
+      const KEY = "s1", DUR = 15;
+      window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__movaT = window.__movaT || {}; window.__movaDone = window.__movaDone || {};
+      window.__hf.buildReady[KEY] = new Promise((res) => (window.__movaDone[KEY] = res));
+      const tl = gsap.timeline({ paused: true });
+      const S = { t: 0 };
+      tl.to(S, { t: DUR, duration: DUR, ease: "none", onUpdate() {
+        window.__movaT[KEY] = S.t; window.__movaR && window.__movaR[KEY] && window.__movaR[KEY](S.t);
+      } }, 0);
+      const words = (sel, at, gap) => tl.fromTo(`${sel} .w`, { opacity: 0, filter: "blur(6px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: gap }, at);
+      const out = (sel, at) => tl.to(`${sel} .w`, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in", stagger: 0.03 }, at);
+      words("#s1-a", 0.3, 0.09); out("#s1-a", 4.0);
+      words("#s1-b", 4.5, 0.09); out("#s1-b", 8.2);
+      words("#s1-q", 8.7, 0.12);
+      tl.fromTo("#s1-note", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1);
+      window.__timelines[KEY] = tl;
+    })();
+  </script>
+  <script type="module">
+    import { mountScene, smooth } from "./assets/mova3d.js";
+    // The patient trains alone; the body leans more every rep and nobody notices.
+    mountScene("s1", document.getElementById("s1-gl"), null, {}, (t) => ({
+      ex: "forward",
+      ph: t / 3.0,
+      err: 0.35 + 0.65 * smooth(t / 12),
+      kind: "lean",
+      cam: "heroR",
+      cam2: "heroR2",
+      camMix: t / 15,
+    }));
+  </script>
+</template>

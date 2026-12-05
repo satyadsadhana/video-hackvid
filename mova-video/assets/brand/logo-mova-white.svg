@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="122 200 1024 1024" role="img" aria-labelledby="title desc">
+<title id="title">MOVA logo</title><desc id="desc">Two figures forming an M with a handshake, circular movement landmarks and an orange orbital ribbon.</desc>
+<defs>
+ <linearGradient id="head" x1="0%" y1="0%" x2="0%" y2="100%" gradientUnits="objectBoundingBox"><stop stop-color="#0DBDB0"/><stop offset="1" stop-color="#078B89"/></linearGradient>
+ <linearGradient id="body" x1="0" y1="528" x2="0" y2="1062" gradientUnits="userSpaceOnUse"><stop stop-color="#078E8B"/><stop offset=".46" stop-color="#0AAFA0"/><stop offset="1" stop-color="#60CF69"/></linearGradient>
+ <linearGradient id="orbit" x1="231" y1="0" x2="1036" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#FFBA38"/><stop offset=".5" stop-color="#FF9638"/><stop offset="1" stop-color="#F85A42"/></linearGradient>
+</defs>
+<rect x="122" y="200" width="1024" height="1024" fill="#FFFFFF"/>
+<!-- identical circular heads -->
+<g id="heads" fill="url(#head)"><circle cx="392" cy="436" r="74"/><circle cx="844" cy="436" r="74"/></g>
+<!-- upper figures, with cutouts above orbit -->
+<g id="figures" fill="url(#body)">
+ <path id="left" d="M378 528 C333 533 299 579 294 630 L293 892 C325 917 367 929 420 929 L420 694 L582 813 C595 823 606 832 616 834 C627 836 633 826 626 818 L613 806 C610 801 615 796 620 800 L638 820 C646 827 656 816 649 807 L635 792 C631 787 637 781 642 786 L656 802 C664 811 676 803 671 792 C658 776 645 761 629 751 C619 747 609 767 600 774 C586 782 571 774 569 760 Q568 748 578 738 L600 719 L455 556 C435 534 408 524 378 528 Z"/>
+ <path id="right" d="M839 530 C880 526 915 548 933 591 C942 611 945 636 945 659 L946 745 C913 782 867 814 815 839 L815 697 L684 790 C669 773 649 750 635 742 C619 732 607 754 596 765 C585 774 576 761 585 749 L604 731 C618 718 630 717 643 725 Q660 735 675 748 L678 747 L654 717 L781 563 C797 544 818 532 839 530 Z"/>
+ <path id="left-lower" d="M292 953 C328 963 373 968 423 968 L423 991 C423 1029 395 1062 357 1062 C319 1062 291 1031 291 991 Z"/>
+ <path id="right-lower" d="M948 831 C907 856 862 879 815 896 L814 991 C814 1030 842 1062 882 1062 C921 1062 950 1030 950 991 Z"/>
+</g>
+<!-- white motion-tracking connectors and central handshake seam -->
+<g id="tracking" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M404 589 Q454 652 515 690 L578 739"/>
+ <path d="M840 589 Q795 650 738 691 L676 745 Q673 749 668 744 L651 728"/>
+</g>
+<!-- perfect, concentric landmark circles -->
+<g id="landmarks" fill="#F26443" stroke="#FFFFFF" stroke-width="11">
+ <circle cx="404" cy="589" r="21"/><circle cx="515" cy="690" r="21"/>
+ <circle cx="840" cy="589" r="21"/><circle cx="738" cy="691" r="21"/>
+</g>
+<!-- orbital ribbon, separated from body by transparent negative space -->
+<path id="orbit-ribbon" fill="url(#orbit)" d="M949 617 C986 618 1024 635 1034 672 C1047 725 996 780 955 811 C891 858 819 888 715 917 C616 944 538 954 471 956 C376 960 319 955 279 937 C249 923 231 904 231 879 C230 850 258 815 290 793 L289 804 C270 827 259 849 264 871 C272 904 314 925 341 931 C403 947 492 942 560 929 C679 908 769 875 844 839 C915 799 964 747 987 711 C1015 663 991 633 950 620 Z"/>
+</svg>

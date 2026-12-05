@@ -1,0 +1,240 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--ground);
+      overflow: hidden;
+    }
+    #s3-num {
+      position: absolute;
+      left: 0;
+      top: 250px;
+      width: 1920px;
+      text-align: center;
+    }
+    .s3-big {
+      position: absolute;
+      left: 0;
+      width: 1920px;
+      top: 0;
+      text-align: center;
+    }
+    .s3-big b {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 260px;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .s3-big span {
+      display: block;
+      margin-top: 18px;
+      font-size: 48px;
+      color: var(--ink);
+    }
+    .s3-big small {
+      display: block;
+      margin-top: 14px;
+      font-size: 28px;
+      color: var(--ink-2);
+    }
+    #s3-cont {
+      position: absolute;
+      left: 0;
+      width: 1920px;
+      top: 820px;
+      text-align: center;
+      font-size: 40px;
+    }
+    #s3-dia {
+      position: absolute;
+      inset: 0;
+    }
+    #s3-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .s3-node {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 170px;
+      height: 170px;
+      margin: -85px 0 0 -85px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 4px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .s3-node svg {
+      width: 96px;
+      height: 96px;
+    }
+    .s3-name {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 480px;
+      margin-left: -240px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 44px;
+    }
+    .s3-cap {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 500px;
+      margin-left: -250px;
+      text-align: center;
+      font-size: 34px;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    #s3-head {
+      position: absolute;
+      left: 120px;
+      top: 90px;
+      font-size: 32px;
+      color: var(--ink-2);
+    }
+    #s3-chat {
+      position: absolute;
+      left: 1330px;
+      top: 70px;
+      width: 470px;
+      background: var(--paper);
+      border-radius: 22px 22px 22px 6px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(20, 48, 42, 0.12);
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+    #s3-chat .thumb {
+      width: 150px;
+      height: 96px;
+      border-radius: 12px;
+      background: var(--fill);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #s3-chat p {
+      font-size: 28px;
+      line-height: 1.25;
+    }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+    <div id="s3-num" class="clip" data-start="0" data-duration="12.8" data-track-index="1">
+      <div id="s3-n1" class="s3-big">
+        <b>8,3‰</b>
+        <span>prevalensi stroke, penduduk usia ≥15 tahun</span>
+        <small>Survei Kesehatan Indonesia 2023</small>
+      </div>
+      <div id="s3-n2" class="s3-big">
+        <b>±1,81 juta</b>
+        <span>penyintas stroke di Indonesia</span>
+        <small>8,3‰ × 218,17 juta penduduk usia ≥15 tahun</small>
+      </div>
+    </div>
+    <div id="s3-cont" class="clip" data-start="9.6" data-duration="3.2" data-track-index="2">
+      Pemulihan berlanjut lewat latihan di rumah, sesuai arahan fisioterapis
+    </div>
+
+    <div id="s3-dia" class="clip" data-start="12.6" data-duration="20.4" data-track-index="1">
+      <svg id="s3-svg" viewBox="0 0 1920 1080" fill="none">
+        <g stroke="#14302A" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 18">
+          <path id="s3-l1a" d="M430 420 L880 420" />
+          <path id="s3-l1b" d="M1040 420 L1490 420" />
+          <path id="s3-l2a" d="M410 480 L620 600" />
+          <path id="s3-l2b" d="M700 645 L870 700" />
+          <path id="s3-l3a" d="M1050 700 L1220 645" />
+          <path id="s3-l3b" d="M1300 600 L1510 480" />
+        </g>
+        <g id="s3-breaks" stroke="#F2643F" stroke-width="6" stroke-linecap="round">
+          <path d="M945 400 l30 40 M975 400 l-30 40" />
+          <path d="M645 600 l30 40 M675 600 l-30 40" />
+          <path d="M1245 600 l30 40 M1275 600 l-30 40" />
+        </g>
+      </svg>
+      <div id="s3-head">Dari wawancara dengan fisioterapis dan caregiver</div>
+
+      <div id="s3-np" class="s3-node">
+        <svg viewBox="0 0 96 96" fill="none" stroke="#14302A" stroke-width="5" stroke-linecap="round"><circle cx="48" cy="26" r="12"/><path d="M30 84V58c0-10 8-16 18-16s18 6 18 16v26"/></svg>
+      </div>
+      <div id="s3-nk" class="s3-node">
+        <svg viewBox="0 0 96 96" fill="none" stroke="#14302A" stroke-width="5" stroke-linecap="round"><circle cx="34" cy="28" r="10"/><circle cx="64" cy="32" r="9"/><path d="M18 84V60c0-9 7-15 16-15s16 6 16 15v24M50 84V62c0-8 6-13 14-13s14 5 14 13v22"/></svg>
+      </div>
+      <div id="s3-nf" class="s3-node">
+        <svg viewBox="0 0 96 96" fill="none" stroke="#14302A" stroke-width="5" stroke-linecap="round"><circle cx="48" cy="24" r="11"/><path d="M28 84V58c0-10 9-16 20-16s20 6 20 16v26"/><path d="M48 54v18M39 63h18" stroke="#1F7A6D"/></svg>
+      </div>
+      <div id="s3-tp" class="s3-name">Pasien</div>
+      <div id="s3-tk" class="s3-name">Keluarga</div>
+      <div id="s3-tf" class="s3-name">Fisioterapis</div>
+      <div id="s3-cp" class="s3-cap">Kadang melewatkan jadwal atau mengurangi repetisi</div>
+      <div id="s3-ck" class="s3-cap">Belum tentu paham cara mengoreksi gerakan</div>
+      <div id="s3-cf" class="s3-cap">Memeriksa video kiriman secara manual, umpan balik terlambat</div>
+      <div id="s3-chat">
+        <div class="thumb"><svg width="44" height="44" viewBox="0 0 44 44"><path d="M14 9l22 13-22 13z" fill="#8C968F"/></svg></div>
+        <p>video_latihan_senin.mp4<br /><span style="color: var(--ink-2)">belum ditonton</span></p>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const swapIn = (sel, at) => tl.fromTo(`${sel} > *`, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out", stagger: 0.12 }, at);
+      const swapOut = (sel, at) => tl.to(`${sel} > *`, { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power3.in" }, at);
+      tl.set("#s3-n2 > *", { opacity: 0 }, 0);
+      swapIn("#s3-n1", 0.3);
+      swapOut("#s3-n1", 5.3);
+      swapIn("#s3-n2", 5.55);
+      tl.to("#s3-n2", { y: -70, duration: 0.8, ease: "power2.inOut" }, 9.3);
+      tl.fromTo("#s3-cont", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" }, 9.7);
+      swapOut("#s3-n2", 12.3);
+      tl.to("#s3-cont", { opacity: 0, duration: 0.18, ease: "power3.in" }, 12.3);
+
+      // diagram (local times relative to scene; diagram clip starts at 12.6)
+      const P = { np: [330, 420], nk: [960, 700], nf: [1590, 420] };
+      tl.set("#s3-np", { x: P.np[0], y: P.np[1] }, 0);
+      tl.set("#s3-nk", { x: P.nk[0], y: P.nk[1] }, 0);
+      tl.set("#s3-nf", { x: P.nf[0], y: P.nf[1] }, 0);
+      tl.set("#s3-tp", { x: P.np[0], y: P.np[1] + 100 }, 0);
+      tl.set("#s3-tk", { x: P.nk[0], y: P.nk[1] + 100 }, 0);
+      tl.set("#s3-tf", { x: P.nf[0], y: P.nf[1] + 100 }, 0);
+      tl.set("#s3-cp", { x: P.np[0] + 20, y: P.np[1] + 165 }, 0);
+      tl.set("#s3-ck", { x: P.nk[0], y: P.nk[1] + 165 }, 0);
+      tl.set("#s3-cf", { x: P.nf[0] - 30, y: P.nf[1] + 165 }, 0);
+      tl.fromTo("#s3-head", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 12.9);
+      ["#s3-np", "#s3-nk", "#s3-nf"].forEach((s, i) => {
+        tl.fromTo(s, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "expo.out" }, 12.9 + i * 0.12);
+      });
+      ["#s3-tp", "#s3-tk", "#s3-tf"].forEach((s, i) => {
+        tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 13.2 + i * 0.12);
+      });
+      tl.fromTo("#s3-svg g:first-child path", { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.05 }, 13.4);
+      tl.fromTo("#s3-breaks path", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out", stagger: 0.1 }, 13.9);
+      const cap = (sel, at) => tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, at);
+      tl.fromTo("#s3-np", { boxShadow: "0 0 0 0 rgba(31,122,109,0)" }, { boxShadow: "0 0 0 14px rgba(31,122,109,0.18)", duration: 0.4 }, 14.5);
+      cap("#s3-cp", 14.6);
+      tl.fromTo("#s3-nk", { boxShadow: "0 0 0 0 rgba(31,122,109,0)" }, { boxShadow: "0 0 0 14px rgba(31,122,109,0.18)", duration: 0.4 }, 19.4);
+      cap("#s3-ck", 19.5);
+      tl.fromTo("#s3-nf", { boxShadow: "0 0 0 0 rgba(31,122,109,0)" }, { boxShadow: "0 0 0 14px rgba(31,122,109,0.18)", duration: 0.4 }, 23.9);
+      cap("#s3-cf", 24.0);
+      tl.fromTo("#s3-chat", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 25.0);
+      // hand-off to s4: captions, chat and header leave; nodes, names and broken lines stay
+      tl.to("#s3-cp, #s3-ck, #s3-cf, #s3-chat, #s3-head", { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power3.in" }, 31.6);
+      tl.to("#s3-np, #s3-nk, #s3-nf", { boxShadow: "0 0 0 0 rgba(31,122,109,0)", duration: 0.3 }, 31.6);
+      window.__timelines["s3"] = tl;
+    })();
+  </script>
+</template>
