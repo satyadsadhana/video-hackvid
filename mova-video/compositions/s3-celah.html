@@ -6,11 +6,13 @@
     #s3-num b { display: inline-block; font: 600 300px var(--font-display); letter-spacing: -0.02em; line-height: 1; color: var(--ink); padding: 10px 50px 34px; border-radius: 40px; background: linear-gradient(#FFBA38, #FFBA38) no-repeat 0 0 / 0% 100%; }
     .s3-hl { display: inline-block; line-height: 1; padding: 2px 10px 6px; border-radius: 12px; background: linear-gradient(#FFBA38, #FFBA38) no-repeat 0 0 / 0% 100%; }
     #s3-num span { display: block; margin-top: 22px; font: 600 46px var(--font-body); }
+    #s3-num small { display: block; margin-top: 14px; font: 400 28px var(--font-body); color: var(--ink-2); } /* source of the figure: proposal ref [1] */
     #s3-bar { position: absolute; left: 1010px; top: 300px; width: 780px; }
     #s3-grid { display: grid; grid-template-columns: repeat(11, 56px); gap: 12px; }
     #s3-grid i { width: 56px; height: 34px; border-radius: 8px; background: #cdd8d1; display: block; }
     #s3-bar p { margin-top: 34px; font: 700 40px var(--font-display); line-height: 1.2; }
     #s3-bar small { display: block; margin-top: 12px; font: 600 30px var(--font-body); color: var(--ink-2); }
+    #s3-bar small.src { margin-top: 10px; font: 400 26px var(--font-body); } /* proposal ref [2] */
     #s3-cal { position: absolute; left: 130px; top: 290px; display: flex; gap: 20px; }
     .s3-day { width: 220px; height: 330px; border-radius: 22px; background: #fff; border: 3px solid #cdd9d3; box-shadow: 0 12px 28px rgba(20,48,42,.08); position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 22px; }
     .s3-day h4 { font: 700 34px var(--font-display); color: var(--ink-2); }
@@ -31,10 +33,11 @@
       <div id="s3-num">
         <b>8,3</b>
         <span>per 1.000 penduduk usia ≥15 tahun mengalami stroke</span>
+        <small id="s3-src">Survei Kesehatan Indonesia 2023 (Kemenkes RI, 2023)</small>
       </div>
       <div id="s3-bar">
         <div id="s3-grid"></div>
-        <p><span class="s3-hl">73 dari 110 pasien:</span> skor Barthel naik setelah fisioterapi<small>rehabilitasi terbukti membantu</small></p>
+        <p><span class="s3-hl">73 dari 110 pasien:</span> skor Barthel naik setelah fisioterapi<small>rehabilitasi terbukti membantu</small><small class="src" id="s3-src2">(Soegiarto dkk., 2017)</small></p>
       </div>
       <div id="s3-cal">
         <div class="s3-day" id="s3-d0"><h4>Sen</h4><div class="st">Sesi di<br />klinik</div></div>
@@ -71,12 +74,14 @@
       tl.fromTo("#s3-num b", { opacity: 0, filter: "blur(14px)", scale: 1.06 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.35, ease: "power4.out" }, 0.3);
       tl.to("#s3-num b", { backgroundSize: "100% 100%", duration: 0.5, ease: "power3.out" }, 0.9);
       MOVA.blurIn(tl, "#s3-num span", 1.2);
+      tl.fromTo("#s3-src", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 1.7);
       // 2. number moves aside, Barthel bar fills
       tl.to("#s3-num", { x: -500, y: 20, scale: 0.62, duration: 0.9, ease: "power2.inOut" }, 6.8);
-      tl.to("#s3-num span", { opacity: 0, duration: 0.3 }, 6.8);
+      tl.to("#s3-num span, #s3-src", { opacity: 0, duration: 0.3 }, 6.8);
       tl.fromTo("#s3-bar", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, 7.3);
       tl.to(Array.from({ length: 73 }, (_, i) => "#s3-g" + i), { backgroundColor: "#0AAFA0", duration: 0.12, stagger: 0.022 }, 7.8);
       tl.to("#s3-bar .s3-hl", { backgroundSize: "100% 100%", duration: 0.5, ease: "power3.out" }, 9.5);
+      tl.fromTo("#s3-src2", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 9.9);
       // 3. calendar
       tl.to("#s3-num, #s3-bar", { opacity: 0, filter: "blur(10px)", duration: 0.25, ease: "power3.in" }, 12.4);
       tl.fromTo("#s3-cal", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 12.8);

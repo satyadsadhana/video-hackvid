@@ -1,7 +1,7 @@
 # Renders: the 1080p files are over GitHub's 100 MB file limit and can be rebuilt with
 # `npm run render` in mova-video. Only the latest 720p preview is kept in the repo.
 mova-video/renders/*
-!mova-video/renders/MOVA_full_v6_preview720.mp4
+!mova-video/renders/MOVA_full_v9_preview720.mp4
 
 # HyperFrames caches and local debug output
 mova-video/.hyperframes/
