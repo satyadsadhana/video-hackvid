@@ -10,15 +10,12 @@
     /* hidden at frame 0 */ #s2-band { opacity: 0; }
   </style>
   <div id="root" data-composition-id="s2" data-width="1920" data-height="1080">
-    <div id="s2-stage" class="clip" data-start="0" data-duration="10" data-track-index="0" style="position:absolute;inset:0">
-    <!-- REPLACE each slot with the member's clip, e.g.
-      <video id="s2-v1" class="clip" data-start="0" data-duration="10" data-media-start="0.0" src="assets/footage/tim1.mp4" muted playsinline style="position:absolute;left:40px;top:40px;width:442px;height:1000px;border-radius:22px;object-fit:cover"></video>
-      Panel lefts: 40, 506, 972, 1438 px (top 40, 442 x 1000).
-      Set data-media-start per clip so all four start waving at 1.0 s. -->
-    <div id="s2-p1" data-layout-ignore class="s2-p slot" style="left:40px"><b>tim1.mp4</b><span>Anggota 1 melambai</span></div>
-    <div id="s2-p2" data-layout-ignore class="s2-p slot" style="left:506px"><b>tim2.mp4</b><span>Anggota 2 melambai</span></div>
-    <div id="s2-p3" data-layout-ignore class="s2-p slot" style="left:972px"><b>tim3.mp4</b><span>Anggota 3 melambai</span></div>
-    <div id="s2-p4" data-layout-ignore class="s2-p slot" style="left:1438px"><b>tim4.mp4</b><span>Anggota 4 melambai</span></div>
+    <div id="s2-stage" style="position:absolute;inset:0">
+    <!-- footage built by tools/team_build.sh (boomerang loop, 442x1000, muted) -->
+    <div id="s2-p1" data-layout-ignore class="s2-p" style="left:40px"><video id="s2-v1" class="clip" data-start="0" data-duration="10" data-media-start="0" data-track-index="1" src="assets/footage/tim1.mp4" muted playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div>
+    <div id="s2-p2" data-layout-ignore class="s2-p" style="left:506px"><video id="s2-v2" class="clip" data-start="0" data-duration="10" data-media-start="0" data-track-index="2" src="assets/footage/tim2.mp4" muted playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div>
+    <div id="s2-p3" data-layout-ignore class="s2-p" style="left:972px"><video id="s2-v3" class="clip" data-start="0" data-duration="10" data-media-start="0" data-track-index="3" src="assets/footage/tim3.mp4" muted playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div>
+    <div id="s2-p4" data-layout-ignore class="s2-p" style="left:1438px"><video id="s2-v4" class="clip" data-start="0" data-duration="10" data-media-start="0" data-track-index="4" src="assets/footage/tim4.mp4" muted playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div>
     <div id="s2-bandw"><div id="s2-band">
       <img src="assets/brand/logo-mova.svg" alt="MOVA" />
       <b><span class="w" style="font:inherit;color:inherit">Tim</span> <span class="w" style="font:inherit;color:inherit">Terserah</span> <span class="w" style="font:inherit;color:inherit">Kakak</span></b>
